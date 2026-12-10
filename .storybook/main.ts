@@ -1,4 +1,4 @@
-import type { StorybookConfig } from '@storybook/nextjs'
+import type { StorybookConfig } from '@storybook/nextjs-vite'
 
 const config: StorybookConfig = {
     stories: [
@@ -11,12 +11,11 @@ const config: StorybookConfig = {
     addons: [
         '@storybook/addon-onboarding',
         '@storybook/addon-links',
-        '@storybook/addon-essentials',
         '@chromatic-com/storybook',
-        '@storybook/addon-interactions',
+        '@storybook/addon-docs',
     ],
     framework: {
-        name: '@storybook/nextjs',
+        name: '@storybook/nextjs-vite',
         options: {},
     },
 }
