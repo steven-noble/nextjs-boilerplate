@@ -25,7 +25,7 @@ export default function AccountPageHeading({ title, subtitle, children }: PageHe
           </p>}
         </div>
 
-        <div className="flex flex-shrink-0 gap-4">
+        <div className="flex shrink-0 gap-4">
           {children}
         </div>
       </div>

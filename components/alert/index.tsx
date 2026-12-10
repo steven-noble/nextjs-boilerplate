@@ -24,7 +24,7 @@ const Alert: React.FC<AlertProps> = ({ message, type = 'info', onClose }) => {
             </div>
             {onClose && (
                 <button
-                    className="ml-4 text-gray-600 hover:text-gray-800 focus:outline-none"
+                    className="ml-4 text-gray-600 hover:text-gray-800 focus:outline-hidden"
                     onClick={onClose}
                     aria-label="Close alert"
                 >

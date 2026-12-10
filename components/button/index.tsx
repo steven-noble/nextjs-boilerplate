@@ -51,7 +51,7 @@ const Button: React.FC<ButtonProps> = ({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel || label} // Ensuring an accessible name is always provided
-      className={`rounded ${getVariantClasses()} ${getSizeClasses()} focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50`}
+      className={`rounded-sm ${getVariantClasses()} ${getSizeClasses()} focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50`}
     >
       {label}
     </button>

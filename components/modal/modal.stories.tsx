@@ -30,7 +30,7 @@ const ModalDemo = (args: ModalProps) => {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="bg-blue-500 py-2 px-4 rounded"
+        className="bg-blue-500 py-2 px-4 rounded-sm"
       >
         Open Modal
       </button>
@@ -39,7 +39,7 @@ const ModalDemo = (args: ModalProps) => {
         <p className="text-black">This is the content inside the modal.</p>
         <button
           onClick={() => setIsOpen(false)}
-          className="mt-4 bg-red-500 text-white py-2 px-4 rounded"
+          className="mt-4 bg-red-500 text-white py-2 px-4 rounded-sm"
         >
           Close Modal
         </button>

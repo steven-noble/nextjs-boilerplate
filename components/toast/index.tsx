@@ -29,7 +29,7 @@ const Toast: React.FC<ToastProps> = ({
 
     return (
         <div
-            className={`fixed bottom-5 right-5 w-80 p-4 rounded shadow-lg text-white transition-transform transform duration-300 ease-in-out ${toastClasses[type]}`}
+            className={`fixed bottom-5 right-5 w-80 p-4 rounded-sm shadow-lg text-white transition-transform transform duration-300 ease-in-out ${toastClasses[type]}`}
             role="alert"
         >
             <div className="flex justify-between items-center">
@@ -38,7 +38,7 @@ const Toast: React.FC<ToastProps> = ({
                 </div>
                 <button
                     onClick={onClose}
-                    className="ml-4 text-white focus:outline-none"
+                    className="ml-4 text-white focus:outline-hidden"
                     aria-label="Close"
                 >
                     &times;

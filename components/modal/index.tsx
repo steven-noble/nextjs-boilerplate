@@ -36,7 +36,7 @@ const Modal: React.FC<ModalProps> = ({
       aria-modal="true"
       aria-labelledby="modal-title"
       aria-label={ariaLabel || title}
-      className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50"
+      className="fixed inset-0 flex items-center justify-center z-50 bg-black/50"
       onClick={onClose} // Close the modal when clicking outside the content
     >
       <div

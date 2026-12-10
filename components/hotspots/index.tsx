@@ -27,7 +27,7 @@ const Hotspots: React.FC<HotspotsProps> = ({ imageSrc, hotspots }) => {
                 >
                     <div className="group">
                         <div className="w-4 h-4 bg-blue-600 rounded-full shadow-lg transition-transform transform group-hover:scale-150"></div>
-                        <div className="hidden group-hover:block absolute z-10 p-2 bg-white border border-gray-300 rounded shadow-lg text-slate-500">
+                        <div className="hidden group-hover:block absolute z-10 p-2 bg-white border border-gray-300 rounded-sm shadow-lg text-slate-500">
                             {label}
                         </div>
                     </div>

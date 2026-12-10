@@ -20,7 +20,7 @@ const FadeIntoView = ({ children }: { children?: React.ReactNode }) => {
     return (
         <div
             ref={observerRef}
-            className={`transition-all duration-[1000ms] transform ${
+            className={`transition-all duration-1000 transform ${
                 isVisible
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 translate-y-10'

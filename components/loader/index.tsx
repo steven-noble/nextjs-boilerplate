@@ -25,7 +25,7 @@ const ProgressLoader: React.FC<ProgressLoaderProps> = ({
                     style={{ width: `${progress}%` }}
                 />
                 <div
-                    className={`bg-gray-200 rounded ${sizeClasses[size]} transition-all duration-300`}
+                    className={`bg-gray-200 rounded-sm ${sizeClasses[size]} transition-all duration-300`}
                 />
             </div>
             <span className="ml-2">{progress}%</span>
