@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
-const useLeavePageAlert = (message:any) => {
+const useLeavePageAlert = (message: string) => {
     useEffect(() => {
-        const handleBeforeUnload = (event:any) => {
+        const handleBeforeUnload = (event: BeforeUnloadEvent) => {
             event.preventDefault()
             event.returnValue = message
             return message

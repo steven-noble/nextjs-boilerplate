@@ -1,16 +1,13 @@
-import { useState, useEffect } from 'react';
 import { useUser } from "@lib/providers/authProvider";
 import { useRouter } from "next/navigation";
 import { fetchWithAuth } from '@lib/auth/api-client';
 
 export default function RoleSwitcher({ onRoleChange} : { onRoleChange: () => void}) {
-  const [activeRole, setActiveRole] = useState<string | null>(null);
   const { user, refreshUser, roles, profile, loading } = useUser();
   const router = useRouter();
 
-  useEffect(() => {
-    setActiveRole(profile?.active_role || null);
-  }, [profile])
+  // refreshUser() below reloads the profile, so the active role always comes from it
+  const activeRole = profile?.active_role || null;
 
   const handleSwitch = async (role: string) => {
     if (!user) return;
@@ -20,8 +17,7 @@ export default function RoleSwitcher({ onRoleChange} : { onRoleChange: () => voi
         method: 'PATCH',
         body: JSON.stringify({ active_role: role }),
       });
-      
-      setActiveRole(role);
+
       await refreshUser();
       onRoleChange();
       router.push('/account');

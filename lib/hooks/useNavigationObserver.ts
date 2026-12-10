@@ -1,11 +1,11 @@
-import { useRouter } from 'next/navigation'
+// Pages Router only: relies on router.events, which the App Router (next/navigation) does not have
+import { useRouter } from 'next/router'
 import { useCallback, useEffect, useRef } from 'react'
 
 const errorMessage = 'Please ignore this error.'
 
 const throwFakeErrorToFoolNextRouter = () => {
   // Throwing an actual error class trips the Next.JS 500 Page, this string literal does not.
-  // eslint-disable-next-line no-throw-literal
   throw errorMessage
 }
 
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const useNavigationObserver = ({ shouldStopNavigation, onNavigate }: Props) => {
-  const router:any = useRouter()
+  const router = useRouter()
   const currentPath = router.asPath
   const nextPath = useRef('')
   const navigationConfirmed = useRef(false)

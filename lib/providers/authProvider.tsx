@@ -46,9 +46,27 @@ export function AuthProvider({ children, loadUser }: AuthProviderProps) {
         }
     }, [loadUser]);
 
+    // Initial load. State is only set once the promise settles, so the effect
+    // doesn't trigger a synchronous re-render; `loading` already starts true.
     useEffect(() => {
-        refreshUser();
-    }, [refreshUser]);
+        if (!loadUser) return;
+        let cancelled = false;
+
+        loadUser()
+            .then((next) => {
+                if (!cancelled) setState(next);
+            })
+            .catch((error) => {
+                console.error('Failed to load user:', error);
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [loadUser]);
 
     return (
         <AuthContext.Provider value={{ ...state, loading, refreshUser }}>

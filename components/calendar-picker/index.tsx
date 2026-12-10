@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const CalendarPicker = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const CalendarPicker = ({ prop }: Props) => {
     return (
         <div className="">CalendarPicker</div>
     );
-}
-
-CalendarPicker.propTypes = {
-    prop: propTypes.any,
 }
 
 export default CalendarPicker

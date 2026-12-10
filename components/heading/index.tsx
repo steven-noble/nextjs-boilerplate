@@ -64,13 +64,11 @@ export default function Heading({
           )
         : String(children ?? '');
 
-    return (
-        <Title
-            className={headingClass}
-            dangerouslySetInnerHTML={{
-                __html: headingText,
-            }}
-            {...props}
-        />
-    );
+    // Title is an intrinsic tag name ('h1'…'p'), not a component, so
+    // createElement is used rather than <Title />
+    return React.createElement(Title, {
+        className: headingClass,
+        dangerouslySetInnerHTML: { __html: headingText },
+        ...props,
+    });
 }

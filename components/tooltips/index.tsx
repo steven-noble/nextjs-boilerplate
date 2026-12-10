@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Tooltips = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Tooltips = ({ prop }: Props) => {
     return (
         <div className="">Tooltips</div>
     );
-}
-
-Tooltips.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Tooltips

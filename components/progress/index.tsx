@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Progress = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Progress = ({ prop }: Props) => {
     return (
         <div className="">Progress</div>
     );
-}
-
-Progress.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Progress
