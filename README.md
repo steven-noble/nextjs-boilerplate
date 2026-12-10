@@ -1,3 +1,5 @@
+# NextJS Boilerplate
+
 A reusable starting point for building modern web applications with Next.js and React.
 
 This project provides a structured application foundation with an emphasis on maintainability, consistency and developer experience. Rather than starting every project from scratch, it brings together a set of established tools, conventions and architectural patterns that can be adapted to different project requirements.
