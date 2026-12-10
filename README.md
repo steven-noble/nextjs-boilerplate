@@ -1,8 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A reusable starting point for building modern web applications with Next.js and React.
 
-- NextJS
-- Storybook
-- Tailwind CSS
+This project provides a structured application foundation with an emphasis on maintainability, consistency and developer experience. Rather than starting every project from scratch, it brings together a set of established tools, conventions and architectural patterns that can be adapted to different project requirements.
+
+The boilerplate includes TypeScript, Tailwind CSS, ESLint and Storybook, with a clear separation of application code, reusable components and supporting libraries.
+
+Storybook provides an isolated environment for developing, documenting and testing UI components independently of the main application.
+
+The aim is to establish a consistent foundation for new projects, reduce repetitive setup work and provide a sensible structure that can grow alongside an application.
 
 ## Getting Started
 
