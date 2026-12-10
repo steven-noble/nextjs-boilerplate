@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Error = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Error = ({ prop }: Props) => {
     return (
         <div className="">Error</div>
     );
-}
-
-Error.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Error

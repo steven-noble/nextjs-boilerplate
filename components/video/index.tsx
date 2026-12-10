@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Video = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Video = ({ prop }: Props) => {
     return (
         <div className="">Video</div>
     );
-}
-
-Video.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Video

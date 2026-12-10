@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useMemo } from 'react';
 
 type Offsets = {
     x: number;
@@ -6,16 +6,14 @@ type Offsets = {
 };
 
 export function useOffsets(vWidth: number, vHeight: number, cWidth: number, cHeight: number): Offsets {
-    const [offsets, setOffsets] = useState<Offsets>({ x: 0, y: 0 });
-
-    useEffect(() => {
-        if (vWidth && vHeight && cWidth && cHeight) {
-            const x = vWidth > cWidth ? Math.round((vWidth - cWidth) / 2) : 0;
-            const y = vHeight > cHeight ? Math.round((vHeight - cHeight) / 2) : 0;
-
-            setOffsets({ x, y });
+    return useMemo(() => {
+        if (!(vWidth && vHeight && cWidth && cHeight)) {
+            return { x: 0, y: 0 };
         }
-    }, [vWidth, vHeight, cWidth, cHeight]);
 
-    return offsets;
+        return {
+            x: vWidth > cWidth ? Math.round((vWidth - cWidth) / 2) : 0,
+            y: vHeight > cHeight ? Math.round((vHeight - cHeight) / 2) : 0,
+        };
+    }, [vWidth, vHeight, cWidth, cHeight]);
 }

@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Card = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Card = ({ prop }: Props) => {
     return (
         <div className="">Card</div>
     );
-}
-
-Card.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Card

@@ -1,9 +1,9 @@
 'use client'
 
 import useIntersectionObserver from '@lib/hooks/useIntersectionObserver'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-const FadeIntoView = ({ children }: any) => {
+const FadeIntoView = ({ children }: { children?: React.ReactNode }) => {
     const [isVisible, setIsVisible] = useState(false)
     const [observerRef, isIntersecting] = useIntersectionObserver({
         root: null, // relative to the viewport
@@ -11,11 +11,11 @@ const FadeIntoView = ({ children }: any) => {
         threshold: 0,
     })
 
-    useEffect(() => {
-        if (isIntersecting) {
-            setIsVisible(true)
-        }
-    }, [isIntersecting])
+    // Once it has faded in, stay visible. Adjusting state during render
+    // avoids the extra render pass an effect would cause.
+    if (isIntersecting && !isVisible) {
+        setIsVisible(true)
+    }
 
     return (
         <div

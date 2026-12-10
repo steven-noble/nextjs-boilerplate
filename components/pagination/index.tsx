@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Pagination = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Pagination = ({ prop }: Props) => {
     return (
         <div className="">Pagination</div>
     );
-}
-
-Pagination.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Pagination

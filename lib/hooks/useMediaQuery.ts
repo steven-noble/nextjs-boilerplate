@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 /**
  * Custom hook to detect if a media query matches the current window size.
@@ -7,19 +7,19 @@ import { useState, useEffect } from 'react';
  * @returns {boolean} - A boolean indicating if the media query matches.
  */
 export function useMediaQuery(query: string): boolean {
-    const [matches, setMatches] = useState(false);
+    const subscribe = useCallback(
+        (onChange: () => void) => {
+            const media = window.matchMedia(query);
+            media.addEventListener('change', onChange);
+            return () => media.removeEventListener('change', onChange);
+        },
+        [query]
+    );
 
-    useEffect(() => {
-        const media = window.matchMedia(query);
-        if (media.matches !== matches) {
-            setMatches(media.matches);
-        }
-
-        const listener = () => setMatches(media.matches);
-        media.addListener(listener);
-
-        return () => media.removeListener(listener);
-    }, [matches, query]);
-
-    return matches;
+    return useSyncExternalStore(
+        subscribe,
+        () => window.matchMedia(query).matches,
+        // No window on the server: treat the query as not matching
+        () => false
+    );
 }

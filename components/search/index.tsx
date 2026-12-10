@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Search = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Search = ({ prop }: Props) => {
     return (
         <div className="">Search</div>
     );
-}
-
-Search.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Search

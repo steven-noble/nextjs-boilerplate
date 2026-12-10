@@ -1,7 +1,5 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown;
 }
 
 const Tabs = ({ prop }: Props) => {
@@ -9,10 +7,6 @@ const Tabs = ({ prop }: Props) => {
     return (
         <div className="">Tabs</div>
     );
-}
-
-Tabs.propTypes = {
-    prop: propTypes.any,
 }
 
 export default Tabs
