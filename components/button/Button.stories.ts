@@ -11,7 +11,6 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    backgroundColor: { control: 'color' },
     variant: {
       control: {
         type: 'select',

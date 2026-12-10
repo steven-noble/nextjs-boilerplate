@@ -29,7 +29,7 @@ describe('Heading component', () => {
         const headingElement = screen.getByRole('heading', {
             name: /heading text/i,
         })
-        expect(headingElement).toHaveClass(`heading--${colour}`)
+        expect(headingElement).toHaveClass(`text-${colour}`)
     })
 
     it('applies the underline style when underline prop is true', () => {
@@ -41,7 +41,7 @@ describe('Heading component', () => {
         const headingElement = screen.getByRole('heading', {
             name: /heading text/i,
         })
-        expect(headingElement).toHaveClass('heading--underline')
+        expect(headingElement).toHaveClass('underline')
     })
 
     it('truncates the text when truncate prop is provided', () => {
@@ -65,7 +65,7 @@ describe('Heading component', () => {
         )
         const highlightElement = screen.getByText(highlighted)
         expect(highlightElement).toBeInTheDocument()
-        expect(highlightElement).toHaveClass('heading__highlight')
+        expect(highlightElement).toHaveClass('bg-yellow-200')
     })
 
     it('does not highlight the specified word when highlightAll prop is false', () => {
@@ -77,7 +77,7 @@ describe('Heading component', () => {
         )
         const highlightElements = screen.getAllByText(highlighted)
         expect(highlightElements).toHaveLength(1)
-        expect(highlightElements[0]).toHaveClass('heading__highlight')
+        expect(highlightElements[0]).toHaveClass('bg-yellow-200')
     })
 
     it('applies default props when not provided', () => {
@@ -85,7 +85,7 @@ describe('Heading component', () => {
         const headingElement = screen.getByRole('heading', {
             name: /default props/i,
         })
-        expect(headingElement).toHaveClass('heading--white')
-        expect(headingElement).not.toHaveClass('heading--underline')
+        expect(headingElement).toHaveClass('text-white')
+        expect(headingElement).not.toHaveClass('underline')
     })
 })

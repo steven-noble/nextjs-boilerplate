@@ -24,13 +24,12 @@ const props = {
     children: 'Heading title',
     as: 'h1',
     highlighted: 'title',
-    className: 'string',
-    colour: 'string',
-    highlightAll: 'string',
-    marginBottom: 'string',
-    size: 'string',
-    truncate: 'string',
-    underline: 'string',
+    className: '',
+    colour: 'white',
+    highlightAll: false,
+    size: 'h1' as const,
+    truncate: false,
+    underline: false,
 }
 
 export const heading: Story = {

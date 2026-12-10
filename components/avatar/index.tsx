@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-import { getDisplayName } from "@lib/services/user.services";
+import { getDisplayName } from "@lib/services/user.service";
 import { UserProfileTypes } from "@lib/types";
 
 export default function Avatar({ profile }: { profile: UserProfileTypes }) {

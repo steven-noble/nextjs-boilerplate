@@ -1,4 +1,4 @@
-import AccountNavigation from "@components/layouts/account/navigation";
+import AccountNavigation from "@components/account/navigation";
 
 export default function AccountLayout({
   children,

@@ -1,5 +1,20 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+
+const headingLevels = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
+type HeadingLevel = (typeof headingLevels)[number];
+
+const isHeadingLevel = (value: string): value is HeadingLevel =>
+    (headingLevels as readonly string[]).includes(value);
+
+// Size classes per heading level, using Tailwind utility classes
+const sizeClasses: Record<HeadingLevel, string> = {
+    h1: 'text-3xl md:text-4xl lg:text-5xl',
+    h2: 'text-2xl md:text-3xl lg:text-4xl',
+    h3: 'text-xl md:text-2xl lg:text-3xl',
+    h4: 'text-lg md:text-xl',
+    h5: 'text-base',
+    h6: 'text-sm',
+};
 
 interface Props {
     as: string;
@@ -8,7 +23,7 @@ interface Props {
     colour?: string;
     highlightAll?: boolean;
     highlighted?: string;
-    size?: string;
+    size?: HeadingLevel;
     truncate?: boolean;
     underline?: boolean;
 }
@@ -17,42 +32,37 @@ export default function Heading({
     as,
     children,
     className,
-    colour,
-    highlightAll,
+    colour = 'white',
+    highlightAll = false,
     highlighted,
     size,
     truncate,
-    underline,
+    underline = false,
     ...props
 }: Props) {
-    const validHeadingLevels = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
     const safeHeading = as ? as.toLowerCase() : '';
-    const Title = validHeadingLevels.includes(safeHeading) ? safeHeading : 'p';
+    const Title: HeadingLevel | 'p' = isHeadingLevel(safeHeading) ? safeHeading : 'p';
 
-    // Define the size classes based on Tailwind utility classes
-    const sizeClasses = {
-        h1: 'text-3xl md:text-4xl lg:text-5xl', // Adjust as needed
-        h2: 'text-2xl md:text-3xl lg:text-4xl',
-        h3: 'text-xl md:text-2xl lg:text-3xl',
-        h4: 'text-lg md:text-xl',
-        h5: 'text-base',
-        h6: 'text-sm',
-    };
+    const sizeClass = size
+        ? sizeClasses[size]
+        : isHeadingLevel(safeHeading)
+          ? sizeClasses[safeHeading]
+          : '';
 
     const headingClass = `
-        ${size ? sizeClasses[size] : sizeClasses[safeHeading]}
-        ${colour ? `text-${colour}` : 'text-white'} // Tailwind text color
+        ${sizeClass}
+        text-${colour}
         ${className || ''}
         ${underline ? 'underline' : ''}
         ${truncate ? 'truncate' : ''}
     `;
 
     const headingText = highlighted
-        ? children.toString().replace(
+        ? String(children ?? '').replace(
               new RegExp(`\\b${highlighted}\\b`, highlightAll ? 'g' : ''),
-              `<span class='bg-yellow-200 font-bold'>${highlighted}</span>` // Adjust highlight styling
+              `<span class='bg-yellow-200 font-bold'>${highlighted}</span>`
           )
-        : children;
+        : String(children ?? '');
 
     return (
         <Title
@@ -64,21 +74,3 @@ export default function Heading({
         />
     );
 }
-
-Heading.propTypes = {
-    as: PropTypes.string.isRequired,
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-    colour: PropTypes.string,
-    highlightAll: PropTypes.bool,
-    highlighted: PropTypes.string,
-    size: PropTypes.string,
-    truncate: PropTypes.bool,
-    underline: PropTypes.bool,
-};
-
-Heading.defaultProps = {
-    colour: 'white',
-    highlightAll: false,
-    underline: false,
-};

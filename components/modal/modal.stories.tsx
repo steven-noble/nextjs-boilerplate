@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import Modal from './index'; // Adjust the path if necessary
+import Modal from './index';
+
+type ModalProps = React.ComponentProps<typeof Modal>;
 
 const meta: Meta<typeof Modal> = {
   title: 'Components/Modal',
@@ -20,7 +22,8 @@ export default meta;
 
 type Story = StoryObj<typeof Modal>;
 
-const Template: Story = (args:any) => {
+// Holds open/closed state so the modal can be opened and closed from the canvas
+const ModalDemo = (args: ModalProps) => {
   const [isOpen, setIsOpen] = useState(args.isOpen || false);
 
   return (
@@ -45,15 +48,19 @@ const Template: Story = (args:any) => {
   );
 };
 
-export const DefaultModal: Story = Template.bind({});
-DefaultModal.args = {
-  title: 'Example Modal',
-  ariaLabel: 'Example modal for demonstrating the Modal component',
+export const DefaultModal: Story = {
+  render: (args) => <ModalDemo {...args} />,
+  args: {
+    title: 'Example Modal',
+    ariaLabel: 'Example modal for demonstrating the Modal component',
+  },
 };
 
-export const OpenModal: Story = Template.bind({});
-OpenModal.args = {
-  title: 'Already Open Modal',
-  isOpen: true,
-  ariaLabel: 'A modal that starts open',
+export const OpenModal: Story = {
+  render: (args) => <ModalDemo {...args} />,
+  args: {
+    title: 'Already Open Modal',
+    isOpen: true,
+    ariaLabel: 'A modal that starts open',
+  },
 };

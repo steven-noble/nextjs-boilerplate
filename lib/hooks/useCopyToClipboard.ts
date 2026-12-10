@@ -29,7 +29,7 @@ export const useCopyToClipboard = (text: string): [boolean, () => void] => {
             document.body.removeChild(el);
 
             // Check if selection is valid before attempting to manipulate it
-            if (selectedRange) {
+            if (selection && selectedRange) {
                 selection.removeAllRanges();
                 selection.addRange(selectedRange);
             }
