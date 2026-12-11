@@ -18,7 +18,7 @@ The codebase is split into three top-level folders, each with a single responsib
 
 | Folder | Responsibility | Contains |
 | --- | --- | --- |
-| `app/` | Routing and composition | Pages, layouts, route handlers, loading/error/not-found boundaries and site metadata (`sitemap.ts`, `robots.ts`, `manifest.json`, `opengraph-image.tsx`) |
+| `app/` | Routing and composition | Pages, layouts, route handlers, loading/error/not-found boundaries and site metadata (`sitemap.ts`, `robots.ts`, `manifest.ts`, `opengraph-image.tsx`) |
 | `components/` | Reusable UI | Self-contained React components, each with its stories and tests |
 | `lib/` | Non-visual shared code | Hooks, services, configuration and types |
 
@@ -122,6 +122,15 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+### Setting up a new project
+
+Replace these placeholders for each client:
+
+- **Name and description**: `name` and `description` in `lib/config/index.ts`. They are used for the page metadata, the Open Graph image and the web app manifest.
+- **App icons**: the PNGs in `public/icons/` (`icon36.png` to `icon512.png`). Keep the same file names, or update the sizes in `app/manifest.ts`.
+- **Favicon**: `app/favicon.ico`.
+- **Logo mark**: the placeholder initial in `app/opengraph-image.tsx`.
 
 ## Environment Variables
 
