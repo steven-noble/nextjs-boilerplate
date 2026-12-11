@@ -1,4 +1,4 @@
-import VideoComponent from './index';
+import VideoComponent from './index'
 
 export default {
     title: 'Components/Video',
@@ -8,9 +8,9 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <VideoComponent {...args} />;
+const Template = (args) => <VideoComponent {...args} />
 
-export const Video = Template.bind({});
-Video.args = {};
+export const Video = Template.bind({})
+Video.args = {}

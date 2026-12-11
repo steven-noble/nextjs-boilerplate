@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import Breadcrumbs from './index';
+import { render, screen } from '@testing-library/react'
+import Breadcrumbs from './index'
 
 it('renders a link for each item', () => {
     render(
@@ -9,7 +9,12 @@ it('renders a link for each item', () => {
                 { label: 'Products', href: '/products' },
             ]}
         />
-    );
-    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Products' })).toHaveAttribute('href', '/products');
-});
+    )
+    expect(
+        screen.getByRole('navigation', { name: 'Breadcrumb' })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Products' })).toHaveAttribute(
+        'href',
+        '/products'
+    )
+})

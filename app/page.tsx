@@ -22,8 +22,8 @@ export default function Home() {
                     Project name
                 </h1>
                 <p className="mt-6 max-w-xl text-lg/relaxed text-balance text-foreground/65">
-                    A short sentence about what this site is for. Replace
-                    this with the client&apos;s own introduction.
+                    A short sentence about what this site is for. Replace this
+                    with the client&apos;s own introduction.
                 </p>
                 <div className="mt-10 flex flex-wrap gap-4">
                     <Link

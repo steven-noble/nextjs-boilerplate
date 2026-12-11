@@ -1,4 +1,4 @@
-import PaginationComponent from './index';
+import PaginationComponent from './index'
 
 export default {
     title: 'Components/Pagination',
@@ -8,9 +8,9 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <PaginationComponent {...args} />;
+const Template = (args) => <PaginationComponent {...args} />
 
-export const Pagination = Template.bind({});
-Pagination.args = {};
+export const Pagination = Template.bind({})
+Pagination.args = {}

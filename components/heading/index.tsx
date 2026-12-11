@@ -1,10 +1,10 @@
-import React from 'react';
+import React from 'react'
 
-const headingLevels = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
-type HeadingLevel = (typeof headingLevels)[number];
+const headingLevels = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const
+type HeadingLevel = (typeof headingLevels)[number]
 
 const isHeadingLevel = (value: string): value is HeadingLevel =>
-    (headingLevels as readonly string[]).includes(value);
+    (headingLevels as readonly string[]).includes(value)
 
 // Size classes per heading level, using Tailwind utility classes
 const sizeClasses: Record<HeadingLevel, string> = {
@@ -14,18 +14,18 @@ const sizeClasses: Record<HeadingLevel, string> = {
     h4: 'text-lg md:text-xl',
     h5: 'text-base',
     h6: 'text-sm',
-};
+}
 
 interface Props {
-    as: string;
-    children: React.ReactNode;
-    className?: string;
-    colour?: string;
-    highlightAll?: boolean;
-    highlighted?: string;
-    size?: HeadingLevel;
-    truncate?: boolean;
-    underline?: boolean;
+    as: string
+    children: React.ReactNode
+    className?: string
+    colour?: string
+    highlightAll?: boolean
+    highlighted?: string
+    size?: HeadingLevel
+    truncate?: boolean
+    underline?: boolean
 }
 
 export default function Heading({
@@ -40,14 +40,16 @@ export default function Heading({
     underline = false,
     ...props
 }: Props) {
-    const safeHeading = as ? as.toLowerCase() : '';
-    const Title: HeadingLevel | 'p' = isHeadingLevel(safeHeading) ? safeHeading : 'p';
+    const safeHeading = as ? as.toLowerCase() : ''
+    const Title: HeadingLevel | 'p' = isHeadingLevel(safeHeading)
+        ? safeHeading
+        : 'p'
 
     const sizeClass = size
         ? sizeClasses[size]
         : isHeadingLevel(safeHeading)
           ? sizeClasses[safeHeading]
-          : '';
+          : ''
 
     const headingClass = `
         ${sizeClass}
@@ -55,14 +57,14 @@ export default function Heading({
         ${className || ''}
         ${underline ? 'underline' : ''}
         ${truncate ? 'truncate' : ''}
-    `;
+    `
 
     const headingText = highlighted
         ? String(children ?? '').replace(
               new RegExp(`\\b${highlighted}\\b`, highlightAll ? 'g' : ''),
               `<span class='bg-yellow-200 font-bold'>${highlighted}</span>`
           )
-        : String(children ?? '');
+        : String(children ?? '')
 
     // Title is an intrinsic tag name ('h1'…'p'), not a component, so
     // createElement is used rather than <Title />
@@ -70,5 +72,5 @@ export default function Heading({
         className: headingClass,
         dangerouslySetInnerHTML: { __html: headingText },
         ...props,
-    });
+    })
 }

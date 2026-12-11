@@ -1,4 +1,4 @@
-import CalendarPickerComponent from './index';
+import CalendarPickerComponent from './index'
 
 export default {
     title: 'Components/Calendar Picker',
@@ -8,9 +8,9 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <CalendarPickerComponent {...args} />;
+const Template = (args) => <CalendarPickerComponent {...args} />
 
-export const CalendarPicker = Template.bind({});
-CalendarPicker.args = {};
+export const CalendarPicker = Template.bind({})
+CalendarPicker.args = {}

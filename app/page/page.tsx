@@ -17,8 +17,11 @@ export default function Page() {
                         Example page
                     </h1>
                     <p className="mt-6 max-w-xl text-lg/relaxed text-foreground/65">
-                        A nested route at <code className="font-(family-name:--font-geist-mono) text-base">/page</code>.
-                        Use it as a starting point for new pages.
+                        A nested route at{' '}
+                        <code className="font-(family-name:--font-geist-mono) text-base">
+                            /page
+                        </code>
+                        . Use it as a starting point for new pages.
                     </p>
                     <Link
                         href="/"

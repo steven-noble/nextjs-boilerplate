@@ -6,30 +6,34 @@
  * @param all - If true, clears all localStorage items.
  * @returns A boolean indicating if the operation was successful.
  */
-export const expireLocalStorage = (key: string, byDate: boolean = false, all: boolean = false): boolean => {
+export const expireLocalStorage = (
+    key: string,
+    byDate: boolean = false,
+    all: boolean = false
+): boolean => {
     if (all) {
-        localStorage.clear();
-        return true;
+        localStorage.clear()
+        return true
     }
 
-    const itemStr = localStorage.getItem(key);
+    const itemStr = localStorage.getItem(key)
     if (!itemStr) {
-        return false;
+        return false
     }
 
     if (byDate) {
-        const item = JSON.parse(itemStr) as { value: unknown; expiry: number }; // Use unknown to avoid 'any'
-        const now = new Date();
+        const item = JSON.parse(itemStr) as { value: unknown; expiry: number } // Use unknown to avoid 'any'
+        const now = new Date()
         if (now.getTime() > item.expiry) {
-            localStorage.removeItem(key);
-            return true;
+            localStorage.removeItem(key)
+            return true
         }
-        return false; // Not expired
+        return false // Not expired
     } else {
-        localStorage.removeItem(key);
-        return true; // Successfully removed
+        localStorage.removeItem(key)
+        return true // Successfully removed
     }
-};
+}
 
 /**
  * Retrieve an item from localStorage with an expiry check.
@@ -38,16 +42,16 @@ export const expireLocalStorage = (key: string, byDate: boolean = false, all: bo
  * @returns The stored value or null if it doesn't exist or has expired.
  */
 export const getWithExpiry = (key: string): unknown | null => {
-    const itemStr = localStorage.getItem(key);
+    const itemStr = localStorage.getItem(key)
     if (!itemStr) {
-        return null;
+        return null
     }
 
-    const item = JSON.parse(itemStr) as { value: unknown; expiry: number }; // Use unknown to avoid 'any'
-    const now = new Date();
+    const item = JSON.parse(itemStr) as { value: unknown; expiry: number } // Use unknown to avoid 'any'
+    const now = new Date()
     if (now.getTime() > item.expiry) {
-        localStorage.removeItem(key);
-        return null; // Expired
+        localStorage.removeItem(key)
+        return null // Expired
     }
-    return item.value; // Return the stored value
-};
+    return item.value // Return the stored value
+}

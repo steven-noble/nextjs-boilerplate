@@ -1,21 +1,21 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 interface AccordionItem {
-    id: string;
-    title: string;
-    content: string;
+    id: string
+    title: string
+    content: string
 }
 
 interface AccordionProps {
-    items: AccordionItem[];
+    items: AccordionItem[]
 }
 
 const Accordion: React.FC<AccordionProps> = ({ items }) => {
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const [openIndex, setOpenIndex] = useState<number | null>(null)
 
     const toggleItem = (index: number) => {
-        setOpenIndex(openIndex === index ? null : index);
-    };
+        setOpenIndex(openIndex === index ? null : index)
+    }
 
     return (
         <div className="bg-white shadow-md rounded-md">
@@ -25,7 +25,9 @@ const Accordion: React.FC<AccordionProps> = ({ items }) => {
                         onClick={() => toggleItem(index)}
                         className="flex justify-between items-center p-4 cursor-pointer border-b"
                     >
-                        <h2 className="font-semibold text-lg text-gray-900">{item.title}</h2>
+                        <h2 className="font-semibold text-lg text-gray-900">
+                            {item.title}
+                        </h2>
                         <span className="text-gray-500">
                             {openIndex === index ? '-' : '+'}
                         </span>
@@ -38,7 +40,7 @@ const Accordion: React.FC<AccordionProps> = ({ items }) => {
                 </div>
             ))}
         </div>
-    );
-};
+    )
+}
 
-export default Accordion;
+export default Accordion

@@ -1,15 +1,15 @@
-import React from 'react';
+import React from 'react'
 
 interface Hotspot {
-    id: string;
-    x: number; // x position in percentage
-    y: number; // y position in percentage
-    label: string;
+    id: string
+    x: number // x position in percentage
+    y: number // y position in percentage
+    label: string
 }
 
 interface HotspotsProps {
-    imageSrc: string;
-    hotspots: Hotspot[];
+    imageSrc: string
+    hotspots: Hotspot[]
 }
 
 const Hotspots: React.FC<HotspotsProps> = ({ imageSrc, hotspots }) => {
@@ -17,7 +17,11 @@ const Hotspots: React.FC<HotspotsProps> = ({ imageSrc, hotspots }) => {
         <div className="relative w-full">
             {/* imageSrc can be any URL with unknown dimensions, which next/image can't handle without per-host config */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imageSrc} alt="Hotspot Background" className="w-full h-auto" />
+            <img
+                src={imageSrc}
+                alt="Hotspot Background"
+                className="w-full h-auto"
+            />
             {hotspots.map(({ id, x, y, label }) => (
                 <div
                     key={id}
@@ -36,7 +40,7 @@ const Hotspots: React.FC<HotspotsProps> = ({ imageSrc, hotspots }) => {
                 </div>
             ))}
         </div>
-    );
-};
+    )
+}
 
-export default Hotspots;
+export default Hotspots

@@ -1,4 +1,4 @@
-import TooltipsComponent from './index';
+import TooltipsComponent from './index'
 
 export default {
     title: 'Components/Tooltips',
@@ -8,9 +8,9 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <TooltipsComponent {...args} />;
+const Template = (args) => <TooltipsComponent {...args} />
 
-export const Tooltips = Template.bind({});
-Tooltips.args = {};
+export const Tooltips = Template.bind({})
+Tooltips.args = {}

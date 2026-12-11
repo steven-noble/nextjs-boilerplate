@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from 'react'
 
 /**
  * React hook for determining the preferred color scheme (aka 'prefers-color-scheme').
@@ -12,47 +12,47 @@ export const usePrefersColorScheme = (): 'dark' | 'light' | 'no-preference' => {
         'dark' | 'light' | 'no-preference'
     >(() => {
         // If window is undefined (SSR), return 'no-preference'
-        if (typeof window === 'undefined') return 'no-preference';
+        if (typeof window === 'undefined') return 'no-preference'
 
         // Initialize the state based on the current color scheme
-        const isDark = window.matchMedia('(prefers-color-scheme: dark)');
-        const isLight = window.matchMedia('(prefers-color-scheme: light)');
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)')
+        const isLight = window.matchMedia('(prefers-color-scheme: light)')
 
         return isDark.matches
             ? 'dark'
             : isLight.matches
-            ? 'light'
-            : 'no-preference';
-    });
+              ? 'light'
+              : 'no-preference'
+    })
 
     React.useEffect(() => {
         // Ensure window.matchMedia is supported
-        if (typeof window.matchMedia !== 'function') return;
+        if (typeof window.matchMedia !== 'function') return
 
         // Define MediaQueryList observables
-        const isDark = window.matchMedia('(prefers-color-scheme: dark)');
-        const isLight = window.matchMedia('(prefers-color-scheme: light)');
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)')
+        const isLight = window.matchMedia('(prefers-color-scheme: light)')
 
         const darkListener = (event: MediaQueryListEvent) => {
-            if (event.matches) setPreferredColorScheme('dark');
-        };
+            if (event.matches) setPreferredColorScheme('dark')
+        }
 
         const lightListener = (event: MediaQueryListEvent) => {
-            if (event.matches) setPreferredColorScheme('light');
-        };
+            if (event.matches) setPreferredColorScheme('light')
+        }
 
         // Subscribe to changes in the preferred color scheme
-        isDark.addEventListener('change', darkListener);
-        isLight.addEventListener('change', lightListener);
+        isDark.addEventListener('change', darkListener)
+        isLight.addEventListener('change', lightListener)
 
         // Cleanup function to remove listeners
         return () => {
-            isDark.removeEventListener('change', darkListener);
-            isLight.removeEventListener('change', lightListener);
-        };
-    }, []);
+            isDark.removeEventListener('change', darkListener)
+            isLight.removeEventListener('change', lightListener)
+        }
+    }, [])
 
-    return preferredColorScheme;
-};
+    return preferredColorScheme
+}
 
-export default usePrefersColorScheme;
+export default usePrefersColorScheme

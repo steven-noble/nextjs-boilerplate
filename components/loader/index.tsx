@@ -1,9 +1,9 @@
-import React from 'react';
+import React from 'react'
 
 interface ProgressLoaderProps {
-    progress: number; // A value between 0 and 100 representing the loading progress
-    size?: 'small' | 'medium' | 'large'; // Size of the loader
-    color?: string; // Custom color for the loader
+    progress: number // A value between 0 and 100 representing the loading progress
+    size?: 'small' | 'medium' | 'large' // Size of the loader
+    color?: string // Custom color for the loader
 }
 
 const ProgressLoader: React.FC<ProgressLoaderProps> = ({
@@ -15,7 +15,7 @@ const ProgressLoader: React.FC<ProgressLoaderProps> = ({
         small: 'h-2 w-24',
         medium: 'h-4 w-48',
         large: 'h-6 w-64',
-    };
+    }
 
     return (
         <div className="flex items-center">
@@ -30,7 +30,7 @@ const ProgressLoader: React.FC<ProgressLoaderProps> = ({
             </div>
             <span className="ml-2">{progress}%</span>
         </div>
-    );
-};
+    )
+}
 
-export default ProgressLoader;
+export default ProgressLoader

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from 'react'
 
 /**
  * Returns the value from before it last changed, or undefined on first render.
@@ -7,13 +7,13 @@ import { useState } from 'react';
  * which React 19 disallows during render.
  */
 export const usePrevious = <T>(value: T): T | undefined => {
-    const [current, setCurrent] = useState(value);
-    const [previous, setPrevious] = useState<T | undefined>(undefined);
+    const [current, setCurrent] = useState(value)
+    const [previous, setPrevious] = useState<T | undefined>(undefined)
 
     if (!Object.is(value, current)) {
-        setPrevious(current);
-        setCurrent(value);
+        setPrevious(current)
+        setCurrent(value)
     }
 
-    return previous;
+    return previous
 }

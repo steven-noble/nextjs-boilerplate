@@ -1,4 +1,4 @@
-import Loader from './index';
+import Loader from './index'
 
 export default {
     title: 'Components/Loader',
@@ -8,24 +8,24 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <Loader {...args} />;
+const Template = (args) => <Loader {...args} />
 
-export const LoaderSmall = Template.bind({});
+export const LoaderSmall = Template.bind({})
 LoaderSmall.args = {
     progress: 75,
-    size: 'small'
-};
+    size: 'small',
+}
 
-export const LoaderMedium = Template.bind({});
+export const LoaderMedium = Template.bind({})
 LoaderMedium.args = {
     progress: 75,
-    size: 'medium'
-};
+    size: 'medium',
+}
 
-export const LoaderLarge = Template.bind({});
+export const LoaderLarge = Template.bind({})
 LoaderLarge.args = {
     progress: 75,
-    size: 'large'
-};
+    size: 'large',
+}

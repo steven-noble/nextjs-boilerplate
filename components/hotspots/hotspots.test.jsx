@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import Hotspots from './index';
+import { render, screen } from '@testing-library/react'
+import Hotspots from './index'
 
 it('renders the image and a label for each hotspot', () => {
     render(
@@ -10,8 +10,11 @@ it('renders the image and a label for each hotspot', () => {
                 { id: 'hotspot2', x: 50, y: 50, label: 'Hotspot 2' },
             ]}
         />
-    );
-    expect(screen.getByRole('img')).toHaveAttribute('src', 'https://placehold.co/600x400');
-    expect(screen.getByText('Hotspot 1')).toBeInTheDocument();
-    expect(screen.getByText('Hotspot 2')).toBeInTheDocument();
-});
+    )
+    expect(screen.getByRole('img')).toHaveAttribute(
+        'src',
+        'https://placehold.co/600x400'
+    )
+    expect(screen.getByText('Hotspot 1')).toBeInTheDocument()
+    expect(screen.getByText('Hotspot 2')).toBeInTheDocument()
+})

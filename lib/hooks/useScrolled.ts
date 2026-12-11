@@ -1,23 +1,23 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react'
 
 const useScrolled = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false)
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
-    };
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 0)
+        }
 
-    // Attach the scroll event listener
-    window.addEventListener("scroll", handleScroll);
+        // Attach the scroll event listener
+        window.addEventListener('scroll', handleScroll)
 
-    // Cleanup the event listener on unmount
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+        // Cleanup the event listener on unmount
+        return () => {
+            window.removeEventListener('scroll', handleScroll)
+        }
+    }, [])
 
-  return isScrolled;
-};
+    return isScrolled
+}
 
-export default useScrolled;
+export default useScrolled

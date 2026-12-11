@@ -16,11 +16,11 @@ The aim is to establish a consistent foundation for new projects, reduce repetit
 
 The codebase is split into three top-level folders, each with a single responsibility:
 
-| Folder | Responsibility | Contains |
-| --- | --- | --- |
-| `app/` | Routing and composition | Pages, layouts, route handlers, loading/error/not-found boundaries and site metadata (`sitemap.ts`, `robots.ts`, `manifest.ts`, `opengraph-image.tsx`) |
-| `components/` | Reusable UI | Self-contained React components, each with its stories and tests |
-| `lib/` | Non-visual shared code | Hooks, services, configuration and types |
+| Folder        | Responsibility          | Contains                                                                                                                                               |
+| ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `app/`        | Routing and composition | Pages, layouts, route handlers, loading/error/not-found boundaries and site metadata (`sitemap.ts`, `robots.ts`, `manifest.ts`, `opengraph-image.tsx`) |
+| `components/` | Reusable UI             | Self-contained React components, each with its stories and tests                                                                                       |
+| `lib/`        | Non-visual shared code  | Hooks, services, configuration and types                                                                                                               |
 
 Dependencies flow in one direction: `app` → `components` → `lib`.
 
@@ -33,8 +33,8 @@ Keeping these boundaries means components and utilities can be developed and tes
 Path aliases in `tsconfig.json` make these boundaries visible in imports:
 
 ```ts
-import Alert from '@components/alert';
-import { usePrevious } from '@lib/hooks/usePrevious';
+import Alert from '@components/alert'
+import { usePrevious } from '@lib/hooks/usePrevious'
 ```
 
 ### How reusable components are organised
@@ -58,15 +58,15 @@ components/
 
 Anything that isn't UI goes in `lib/`. The question to ask is what the code needs:
 
-| If the code… | It belongs in | Convention |
-| --- | --- | --- |
-| uses React state, effects or other hooks | `lib/hooks/` | `useThing.ts` plus a `useThing.mdx` page documenting it in Storybook |
-| is a plain function with no React dependency | `lib/services/` | Grouped by domain in `<domain>.service.ts` (`text`, `date`, `number`, `currency`, `object`, `browser`, `localStorage`, `server`, `auth`, `user`) with named exports |
-| is an app-wide setting or constant | `lib/config/` | Exported from `lib/config/index.ts`, for example `baseURL` from `SITE_URL` |
-| shares app-wide state through React context | `lib/providers/` | A provider and its hook, such as `AuthProvider` and `useUser` |
-| talks to an API with the user's credentials | `lib/auth/` | For example `fetchWithAuth` in `api-client.ts` |
-| is a TypeScript type shared across folders | `lib/types/` | `*.types.ts` |
-| renders something | `components/` | See above |
+| If the code…                                 | It belongs in    | Convention                                                                                                                                                          |
+| -------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| uses React state, effects or other hooks     | `lib/hooks/`     | `useThing.ts` plus a `useThing.mdx` page documenting it in Storybook                                                                                                |
+| is a plain function with no React dependency | `lib/services/`  | Grouped by domain in `<domain>.service.ts` (`text`, `date`, `number`, `currency`, `object`, `browser`, `localStorage`, `server`, `auth`, `user`) with named exports |
+| is an app-wide setting or constant           | `lib/config/`    | Exported from `lib/config/index.ts`, for example `baseURL` from `SITE_URL`                                                                                          |
+| shares app-wide state through React context  | `lib/providers/` | A provider and its hook, such as `AuthProvider` and `useUser`                                                                                                       |
+| talks to an API with the user's credentials  | `lib/auth/`      | For example `fetchWithAuth` in `api-client.ts`                                                                                                                      |
+| is a TypeScript type shared across folders   | `lib/types/`     | `*.types.ts`                                                                                                                                                        |
+| renders something                            | `components/`    | See above                                                                                                                                                           |
 
 Services are deliberately framework-free, which makes them straightforward to unit test and reuse. Most of them are pure functions that can be called from client components, server components or route handlers. The exceptions are services that touch browser APIs (`browser`, `localStorage`), which must only run on the client.
 
@@ -98,23 +98,18 @@ The intended workflow is component-driven:
 Run Storybook locally with:
 
 ```bash
-yarn storybook
+npm run storybook
 ```
 
 It opens at [http://localhost:6006](http://localhost:6006).
 
 ## Getting Started
 
-First, run the development server:
+This project uses npm and needs Node 24 or later (see `.nvmrc`). Install the dependencies, then run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -132,12 +127,27 @@ Replace these placeholders for each client:
 - **Favicon**: `app/favicon.ico`.
 - **Logo mark**: the placeholder initial in `app/opengraph-image.tsx`.
 
+### Scripts
+
+| Script                 | What it does                             |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Starts the development server            |
+| `npm run build`        | Builds the site for production           |
+| `npm run lint`         | Lints with ESLint                        |
+| `npm run typecheck`    | Type-checks with TypeScript              |
+| `npm run format`       | Formats every file with Prettier         |
+| `npm run format:check` | Checks formatting without changing files |
+| `npm test`             | Runs the tests with Vitest in watch mode |
+| `npm run storybook`    | Starts Storybook                         |
+
+The CI workflow in `.github/workflows/ci.yml` runs the format check, lint, typecheck, tests and build on every pull request and every push to `master`.
+
 ## Environment Variables
 
 Copy `.env.example` to `.env.local` and fill in the values for the project.
 
-| Variable   | Description                                                                                          |
-| ---------- | ---------------------------------------------------------------------------------------------------- |
+| Variable   | Description                                                                                             |
+| ---------- | ------------------------------------------------------------------------------------------------------- |
 | `SITE_URL` | The site's public URL, e.g. `https://example.com`. Used for `metadataBase`, the sitemap and robots.txt. |
 
 If `SITE_URL` isn't set, the site URL falls back to the Vercel production domain, then `http://localhost:3000`. Set it in the hosting environment for each project so social images, the sitemap and robots.txt use the live domain.

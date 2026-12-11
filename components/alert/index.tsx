@@ -1,9 +1,9 @@
-import React from 'react';
+import React from 'react'
 
 interface AlertProps {
-    message: string;
-    type?: 'success' | 'error' | 'info' | 'warning';
-    onClose?: () => void;
+    message: string
+    type?: 'success' | 'error' | 'info' | 'warning'
+    onClose?: () => void
 }
 
 const Alert: React.FC<AlertProps> = ({ message, type = 'info', onClose }) => {
@@ -12,7 +12,7 @@ const Alert: React.FC<AlertProps> = ({ message, type = 'info', onClose }) => {
         error: 'bg-red-100 text-red-800',
         warning: 'bg-yellow-100 text-yellow-800',
         info: 'bg-blue-100 text-blue-800',
-    };
+    }
 
     return (
         <div
@@ -43,7 +43,7 @@ const Alert: React.FC<AlertProps> = ({ message, type = 'info', onClose }) => {
                 </button>
             )}
         </div>
-    );
-};
+    )
+}
 
-export default Alert;
+export default Alert

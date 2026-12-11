@@ -1,4 +1,4 @@
-import BackToTopComponent from './index';
+import BackToTopComponent from './index'
 
 export default {
     title: 'Components/Back To Top',
@@ -8,12 +8,14 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <div className="h-[2000px]">
-    <h1>Scroll down</h1>
-    <BackToTopComponent {...args} />
-</div>;
+const Template = (args) => (
+    <div className="h-[2000px]">
+        <h1>Scroll down</h1>
+        <BackToTopComponent {...args} />
+    </div>
+)
 
-export const BackToTop = Template.bind({});
-BackToTop.args = {};
+export const BackToTop = Template.bind({})
+BackToTop.args = {}

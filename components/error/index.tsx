@@ -1,12 +1,10 @@
 interface Props {
-    prop?: unknown;
+    prop?: unknown
 }
 
 const Error = ({ prop }: Props) => {
     console.log(prop)
-    return (
-        <div className="">Error</div>
-    );
+    return <div className="">Error</div>
 }
 
 export default Error

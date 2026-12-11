@@ -1,12 +1,10 @@
 interface Props {
-    prop?: unknown;
+    prop?: unknown
 }
 
 const Progress = ({ prop }: Props) => {
     console.log(prop)
-    return (
-        <div className="">Progress</div>
-    );
+    return <div className="">Progress</div>
 }
 
 export default Progress

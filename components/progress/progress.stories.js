@@ -1,4 +1,4 @@
-import ProgressComponent from './index';
+import ProgressComponent from './index'
 
 export default {
     title: 'Components/Progress',
@@ -8,9 +8,9 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <ProgressComponent {...args} />;
+const Template = (args) => <ProgressComponent {...args} />
 
-export const Progress = Template.bind({});
-Progress.args = {};
+export const Progress = Template.bind({})
+Progress.args = {}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react'
 
 /**
  * A custom hook that provides functionality to copy text to the clipboard.
@@ -10,43 +10,45 @@ import { useCallback, useEffect, useState } from 'react';
  */
 export const useCopyToClipboard = (text: string): [boolean, () => void] => {
     const copyToClipboard = (str: string): boolean => {
-        const el = document.createElement('textarea');
-        el.value = str;
-        el.setAttribute('readonly', '');
-        el.style.position = 'absolute';
-        el.style.left = '-9999px';
+        const el = document.createElement('textarea')
+        el.value = str
+        el.setAttribute('readonly', '')
+        el.style.position = 'absolute'
+        el.style.left = '-9999px'
 
         // Ensure document.body is defined
         if (document.body) {
-            document.body.appendChild(el);
+            document.body.appendChild(el)
 
-            const selection = document.getSelection();
+            const selection = document.getSelection()
             const selectedRange =
-                selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+                selection && selection.rangeCount > 0
+                    ? selection.getRangeAt(0)
+                    : null
 
-            el.select();
-            const success = document.execCommand('copy');
-            document.body.removeChild(el);
+            el.select()
+            const success = document.execCommand('copy')
+            document.body.removeChild(el)
 
             // Check if selection is valid before attempting to manipulate it
             if (selection && selectedRange) {
-                selection.removeAllRanges();
-                selection.addRange(selectedRange);
+                selection.removeAllRanges()
+                selection.addRange(selectedRange)
             }
-            return success;
+            return success
         }
-        return false; // If document.body is not available, return false
-    };
+        return false // If document.body is not available, return false
+    }
 
-    const [copied, setCopied] = useState<boolean>(false);
+    const [copied, setCopied] = useState<boolean>(false)
 
     const copy = useCallback(() => {
-        if (!copied) setCopied(copyToClipboard(text));
-    }, [text, copied]);
+        if (!copied) setCopied(copyToClipboard(text))
+    }, [text, copied])
 
     useEffect(() => {
-        return () => setCopied(false);
-    }, [text]);
+        return () => setCopied(false)
+    }, [text])
 
-    return [copied, copy];
-};
+    return [copied, copy]
+}

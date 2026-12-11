@@ -27,72 +27,70 @@ const interSemiBold = await readFile(
 // Image generation
 export default async function Image() {
     return new ImageResponse(
-        (
-            <div
-                style={{
-                    width: '100%',
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    padding: '64px 72px',
-                    background: '#0a0a0a',
-                    color: '#ededed',
-                    fontFamily: 'Inter',
-                }}
-            >
-                {/* Logo: a placeholder mark with the site's initial, then the site name */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-                    <div
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            width: 56,
-                            height: 56,
-                            borderRadius: 14,
-                            background: '#ededed',
-                            color: '#0a0a0a',
-                            fontSize: 32,
-                        }}
-                    >
-                        {config.name.charAt(0).toUpperCase()}
-                    </div>
-                    <div style={{ fontSize: 32 }}>{config.name}</div>
-                </div>
-
-                {/* Title and subtitle */}
+        <div
+            style={{
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                padding: '64px 72px',
+                background: '#0a0a0a',
+                color: '#ededed',
+                fontFamily: 'Inter',
+            }}
+        >
+            {/* Logo: a placeholder mark with the site's initial, then the site name */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
                 <div
                     style={{
                         display: 'flex',
-                        flexDirection: 'column',
+                        alignItems: 'center',
                         justifyContent: 'center',
-                        flexGrow: 1,
-                        paddingBottom: 40,
+                        width: 56,
+                        height: 56,
+                        borderRadius: 14,
+                        background: '#ededed',
+                        color: '#0a0a0a',
+                        fontSize: 32,
                     }}
                 >
-                    <div
-                        style={{
-                            maxWidth: 900,
-                            fontSize: 68,
-                            lineHeight: 1.1,
-                            letterSpacing: '-0.03em',
-                        }}
-                    >
-                        {title}
-                    </div>
-                    <div
-                        style={{
-                            marginTop: 28,
-                            letterSpacing: '0.02em',
-                            fontSize: 28,
-                            color: '#8f8f8f',
-                        }}
-                    >
-                        {subtitle}
-                    </div>
+                    {config.name.charAt(0).toUpperCase()}
+                </div>
+                <div style={{ fontSize: 32 }}>{config.name}</div>
+            </div>
+
+            {/* Title and subtitle */}
+            <div
+                style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    flexGrow: 1,
+                    paddingBottom: 40,
+                }}
+            >
+                <div
+                    style={{
+                        maxWidth: 900,
+                        fontSize: 68,
+                        lineHeight: 1.1,
+                        letterSpacing: '-0.03em',
+                    }}
+                >
+                    {title}
+                </div>
+                <div
+                    style={{
+                        marginTop: 28,
+                        letterSpacing: '0.02em',
+                        fontSize: 28,
+                        color: '#8f8f8f',
+                    }}
+                >
+                    {subtitle}
                 </div>
             </div>
-        ),
+        </div>,
         // ImageResponse options
         {
             ...size,

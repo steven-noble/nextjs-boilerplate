@@ -1,4 +1,4 @@
-import ErrorComponent from './index';
+import ErrorComponent from './index'
 
 export default {
     title: 'Components/Error',
@@ -8,9 +8,9 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <ErrorComponent {...args} />;
+const Template = (args) => <ErrorComponent {...args} />
 
-export const Error = Template.bind({});
-Error.args = {};
+export const Error = Template.bind({})
+Error.args = {}

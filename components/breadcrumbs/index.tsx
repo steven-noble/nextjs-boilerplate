@@ -1,13 +1,13 @@
-import React from 'react';
+import React from 'react'
 import Link from 'next/link'
 
 interface BreadcrumbItem {
-    label: string;
-    href: string;
+    label: string
+    href: string
 }
 
 interface BreadcrumbsProps {
-    items: BreadcrumbItem[];
+    items: BreadcrumbItem[]
 }
 
 const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
@@ -40,7 +40,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
                 ))}
             </ol>
         </nav>
-    );
-};
+    )
+}
 
-export default Breadcrumbs;
+export default Breadcrumbs
