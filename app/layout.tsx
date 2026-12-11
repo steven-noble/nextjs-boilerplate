@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import config from '@lib/config'
 import './globals.css'
 
 const geistSans = localFont({
@@ -14,12 +15,13 @@ const geistMono = localFont({
 })
 
 export const metadata: Metadata = {
+    metadataBase: new URL(config.baseURL),
     title: 'Project name',
     description: 'A short sentence about what this site is for.',
 }
 
 // export const metadata: Metadata = {
-//     metadataBase: new URL(''),
+//     metadataBase: new URL(config.baseURL),
 //     title: {
 //         template: '%s | ',
 //         default: '',

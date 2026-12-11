@@ -30,6 +30,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in the values for the project.
+
+| Variable   | Description                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| `SITE_URL` | The site's public URL, e.g. `https://example.com`. Used for `metadataBase`, the sitemap and robots.txt. |
+
+If `SITE_URL` isn't set, the site URL falls back to the Vercel production domain, then `http://localhost:3000`. Set it in the hosting environment for each project so social images, the sitemap and robots.txt use the live domain.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
