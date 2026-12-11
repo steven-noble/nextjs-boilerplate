@@ -12,26 +12,26 @@ export default {
 
 const Template = (args) => <Alert {...args} />;
 
-export const alertInfo = Template.bind({});
-alertInfo.args = {
+export const AlertInfo = Template.bind({});
+AlertInfo.args = {
     message: 'This is an alert!',
     type: 'info'
 };
 
-export const alertSuccess = Template.bind({});
-alertSuccess.args = {
+export const AlertSuccess = Template.bind({});
+AlertSuccess.args = {
     message: 'This is an alert!',
     type: 'success'
 };
 
-export const alertError = Template.bind({});
-alertError.args = {
+export const AlertError = Template.bind({});
+AlertError.args = {
     message: 'This is an alert!',
     type: 'error'
 };
 
-export const alertWarning = Template.bind({});
-alertWarning.args = {
+export const AlertWarning = Template.bind({});
+AlertWarning.args = {
     message: 'This is an alert!',
     type: 'warning'
 };

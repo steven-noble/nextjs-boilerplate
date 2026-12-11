@@ -1,8 +1,8 @@
-import Card from './index';
+import CardComponent from './index';
 
 export default {
     title: 'Components/Card',
-    component: Card,
+    component: CardComponent,
     parameters: {
         status: {
             type: 'beta',
@@ -10,7 +10,7 @@ export default {
     },
 };
 
-const Template = (args) => <Card {...args} />;
+const Template = (args) => <CardComponent {...args} />;
 
-export const card = Template.bind({});
-card.args = {};
+export const Card = Template.bind({});
+Card.args = {};

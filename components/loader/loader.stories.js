@@ -12,20 +12,20 @@ export default {
 
 const Template = (args) => <Loader {...args} />;
 
-export const loaderSmall = Template.bind({});
-loaderSmall.args = {
+export const LoaderSmall = Template.bind({});
+LoaderSmall.args = {
     progress: 75,
     size: 'small'
 };
 
-export const loaderMedium = Template.bind({});
-loaderMedium.args = {
+export const LoaderMedium = Template.bind({});
+LoaderMedium.args = {
     progress: 75,
     size: 'medium'
 };
 
-export const loaderLarge = Template.bind({});
-loaderLarge.args = {
+export const LoaderLarge = Template.bind({});
+LoaderLarge.args = {
     progress: 75,
     size: 'large'
 };

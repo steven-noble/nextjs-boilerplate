@@ -12,20 +12,20 @@ export default {
 
 const Template = (args) => <Toast {...args} />;
 
-export const toastSuccess = Template.bind({});
-toastSuccess.args = {
+export const ToastSuccess = Template.bind({});
+ToastSuccess.args = {
     message: 'Toast Success',
     type: 'success'
 };
 
-export const toastError = Template.bind({});
-toastError.args = {
+export const ToastError = Template.bind({});
+ToastError.args = {
     message: 'Toast Error',
     type: 'error'
 };
 
-export const toastInfo = Template.bind({});
-toastInfo.args = {
+export const ToastInfo = Template.bind({});
+ToastInfo.args = {
     message: 'Toast Info',
     type: 'info'
 };

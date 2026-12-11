@@ -1,8 +1,8 @@
-import LoadingSkeleton from './index';
+import LoadingSkeletonComponent from './index';
 
 export default {
     title: 'Components/Loading Skeleton',
-    component: LoadingSkeleton,
+    component: LoadingSkeletonComponent,
     parameters: {
         status: {
             type: 'beta',
@@ -10,7 +10,7 @@ export default {
     },
 };
 
-const Template = (args) => <LoadingSkeleton {...args} />;
+const Template = (args) => <LoadingSkeletonComponent {...args} />;
 
-export const loadingSkeleton = Template.bind({});
-loadingSkeleton.args = {};
+export const LoadingSkeleton = Template.bind({});
+LoadingSkeleton.args = {};
