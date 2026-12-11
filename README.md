@@ -152,6 +152,24 @@ Copy `.env.example` to `.env.local` and fill in the values for the project.
 
 If `SITE_URL` isn't set, the site URL falls back to the Vercel production domain, then `http://localhost:3000`. Set it in the hosting environment for each project so social images, the sitemap and robots.txt use the live domain.
 
+## Security headers
+
+`next.config.mjs` sends these headers with every response, and turns off the `X-Powered-By` header:
+
+| Header                      | Value                                                                      | Why                                                                      |
+| --------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `Strict-Transport-Security` | `max-age=63072000`                                                         | Browsers only connect over HTTPS for two years after a visit             |
+| `X-Content-Type-Options`    | `nosniff`                                                                  | Stops browsers guessing a file's type from its contents                  |
+| `X-Frame-Options`           | `SAMEORIGIN`                                                               | Only this site can embed its pages in an iframe, to prevent clickjacking |
+| `Referrer-Policy`           | `strict-origin-when-cross-origin`                                          | Other sites only see the domain a visitor came from, not the full URL    |
+| `Permissions-Policy`        | `camera=(self), microphone=(self), geolocation=(self), browsing-topics=()` | Embedded iframes can't use the camera, microphone or location            |
+
+Review them for each project:
+
+- If the site needs to be embedded on another domain, remove `X-Frame-Options` and use a `frame-ancestors` Content Security Policy that lists the allowed domains.
+- Add `includeSubDomains` to `Strict-Transport-Security` only once every subdomain serves HTTPS.
+- A Content Security Policy isn't included, because it depends on the scripts, fonts and services each site loads. Add one per project; see the [Next.js Content Security Policy guide](https://nextjs.org/docs/app/guides/content-security-policy).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
