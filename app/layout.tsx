@@ -16,8 +16,8 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
     metadataBase: new URL(config.baseURL),
-    title: 'Project name',
-    description: 'A short sentence about what this site is for.',
+    title: config.name,
+    description: config.description,
 }
 
 // export const metadata: Metadata = {

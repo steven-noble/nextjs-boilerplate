@@ -8,6 +8,9 @@ const baseURL =
 
 const config = {
     baseURL,
+    // Used for the page metadata and the Open Graph image
+    name: 'Project name',
+    description: 'A short sentence about what this site is for.',
 }
 
 export default config

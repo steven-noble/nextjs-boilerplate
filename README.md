@@ -18,7 +18,7 @@ The codebase is split into three top-level folders, each with a single responsib
 
 | Folder | Responsibility | Contains |
 | --- | --- | --- |
-| `app/` | Routing and composition | Pages, layouts, route handlers, loading/error/not-found boundaries and site metadata (`sitemap.ts`, `robots.txt`, `manifest.json`, `opengraph-image.tsx`) |
+| `app/` | Routing and composition | Pages, layouts, route handlers, loading/error/not-found boundaries and site metadata (`sitemap.ts`, `robots.ts`, `manifest.json`, `opengraph-image.tsx`) |
 | `components/` | Reusable UI | Self-contained React components, each with its stories and tests |
 | `lib/` | Non-visual shared code | Hooks, services, configuration and types |
 
@@ -46,13 +46,13 @@ components/
   alert/
     index.tsx           # the component (default export)
     alert.stories.js    # Storybook stories
-    alert.test.js       # tests
+    alert.test.jsx      # tests (Vitest and Testing Library)
 ```
 
 - **`index.tsx` is the entry point**, so a component is imported by its folder name (`@components/alert`), not by a file path.
 - **Stories and tests are colocated** with the component. When a component is moved, renamed or deleted, its stories and tests go with it.
 - **Related components are grouped under a parent folder.** For example, `components/account/` contains the account layout, with `header/` and `navigation/` as subfolders. Data that only one component uses lives next to it, such as `navigation/data.ts`.
-- **Components are styled with Tailwind utility classes**, using the shared theme in `tailwind.config.ts`.
+- **Components are styled with Tailwind utility classes**, using the shared theme defined in the `@theme` block of `app/globals.css`.
 
 ### Where shared utilities belong
 
@@ -61,8 +61,10 @@ Anything that isn't UI goes in `lib/`. The question to ask is what the code need
 | If the code… | It belongs in | Convention |
 | --- | --- | --- |
 | uses React state, effects or other hooks | `lib/hooks/` | `useThing.ts` plus a `useThing.mdx` page documenting it in Storybook |
-| is a plain function with no React dependency | `lib/services/` | Grouped by domain in `<domain>.service.ts` (`text`, `date`, `number`, `currency`, `object`, `browser`, `localStorage`, `server`, `auth`) with named exports |
-| is an app-wide setting or constant | `lib/config/` | Exported from `lib/config/index.ts` |
+| is a plain function with no React dependency | `lib/services/` | Grouped by domain in `<domain>.service.ts` (`text`, `date`, `number`, `currency`, `object`, `browser`, `localStorage`, `server`, `auth`, `user`) with named exports |
+| is an app-wide setting or constant | `lib/config/` | Exported from `lib/config/index.ts`, for example `baseURL` from `SITE_URL` |
+| shares app-wide state through React context | `lib/providers/` | A provider and its hook, such as `AuthProvider` and `useUser` |
+| talks to an API with the user's credentials | `lib/auth/` | For example `fetchWithAuth` in `api-client.ts` |
 | is a TypeScript type shared across folders | `lib/types/` | `*.types.ts` |
 | renders something | `components/` | See above |
 
