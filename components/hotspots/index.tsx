@@ -15,6 +15,8 @@ interface HotspotsProps {
 const Hotspots: React.FC<HotspotsProps> = ({ imageSrc, hotspots }) => {
     return (
         <div className="relative w-full">
+            {/* imageSrc can be any URL with unknown dimensions, which next/image can't handle without per-host config */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={imageSrc} alt="Hotspot Background" className="w-full h-auto" />
             {hotspots.map(({ id, x, y, label }) => (
                 <div

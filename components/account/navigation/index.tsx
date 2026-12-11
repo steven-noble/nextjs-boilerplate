@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { useUser } from "@lib/providers/authProvider";
 import { links } from "./data";
 import RoleSwitcher from "@components/role-switcher";
@@ -58,7 +57,6 @@ export default function AccountNavigation() {
             {links.map((link) => {
               if (link.role && link.role !== profile?.active_role) return
               const active = isActiveLink(link.href, pathname);
-              const isMessagesLink = link.href === '/account/messages';
               return <Link
                     key={link.id}
                     href={link.href}

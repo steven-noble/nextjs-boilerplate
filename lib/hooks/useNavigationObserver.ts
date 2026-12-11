@@ -60,14 +60,7 @@ const useNavigationObserver = ({ shouldStopNavigation, onNavigate }: Props) => {
       router.events.off('routeChangeStart', onRouteChange)
       window.removeEventListener('unhandledrejection', rejectionHandler)
     }
-  }, [
-    currentPath,
-    killRouterEvent,
-    onNavigate,
-    router.basePath,
-    router.events,
-    shouldStopNavigation,
-  ])
+  }, [currentPath, killRouterEvent, onNavigate, router, shouldStopNavigation])
 
   const confirmNavigation = () => {
     navigationConfirmed.current = true

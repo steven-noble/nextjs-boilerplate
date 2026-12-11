@@ -11,15 +11,13 @@ const useIntersectionObserver = (
             setIsIntersecting(entry.isIntersecting)
         }, options)
 
-        if (observerRef.current) {
-            observer.observe(observerRef.current)
+        // Capture the element so cleanup unobserves the same node this effect observed
+        const element = observerRef.current
+        if (element) {
+            observer.observe(element)
         }
 
-        return () => {
-            if (observerRef.current) {
-                observer.unobserve(observerRef.current)
-            }
-        }
+        return () => observer.disconnect()
     }, [options])
 
     return [observerRef, isIntersecting]
