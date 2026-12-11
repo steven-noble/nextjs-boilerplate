@@ -10,6 +10,97 @@ Storybook provides an isolated environment for developing, documenting and testi
 
 The aim is to establish a consistent foundation for new projects, reduce repetitive setup work and provide a sensible structure that can grow alongside an application.
 
+## Architecture
+
+### Why `app`, `components` and `lib` are separate
+
+The codebase is split into three top-level folders, each with a single responsibility:
+
+| Folder | Responsibility | Contains |
+| --- | --- | --- |
+| `app/` | Routing and composition | Pages, layouts, route handlers, loading/error/not-found boundaries and site metadata (`sitemap.ts`, `robots.txt`, `manifest.json`, `opengraph-image.tsx`) |
+| `components/` | Reusable UI | Self-contained React components, each with its stories and tests |
+| `lib/` | Non-visual shared code | Hooks, services, configuration and types |
+
+Dependencies flow in one direction: `app` → `components` → `lib`.
+
+- `app/` is kept thin. A route assembles components and calls into `lib`, but it doesn't define reusable UI or general-purpose logic itself.
+- `components/` never imports from `app/`, so a component has no knowledge of the route it's rendered on.
+- `lib/` never imports from `components/` or `app/`, so its code can be used anywhere, including outside React.
+
+Keeping these boundaries means components and utilities can be developed and tested in isolation in Storybook, without running the app. It also means they can be lifted into another project without dragging routing code with them.
+
+Path aliases in `tsconfig.json` make these boundaries visible in imports:
+
+```ts
+import Alert from '@components/alert';
+import { usePrevious } from '@lib/hooks/usePrevious';
+```
+
+### How reusable components are organised
+
+Each component lives in its own kebab-case folder, and everything belonging to it sits alongside it:
+
+```
+components/
+  alert/
+    index.tsx           # the component (default export)
+    alert.stories.js    # Storybook stories
+    alert.test.js       # tests
+```
+
+- **`index.tsx` is the entry point**, so a component is imported by its folder name (`@components/alert`), not by a file path.
+- **Stories and tests are colocated** with the component. When a component is moved, renamed or deleted, its stories and tests go with it.
+- **Related components are grouped under a parent folder.** For example, `components/account/` contains the account layout, with `header/` and `navigation/` as subfolders. Data that only one component uses lives next to it, such as `navigation/data.ts`.
+- **Components are styled with Tailwind utility classes**, using the shared theme in `tailwind.config.ts`.
+
+### Where shared utilities belong
+
+Anything that isn't UI goes in `lib/`. The question to ask is what the code needs:
+
+| If the code… | It belongs in | Convention |
+| --- | --- | --- |
+| uses React state, effects or other hooks | `lib/hooks/` | `useThing.ts` plus a `useThing.mdx` page documenting it in Storybook |
+| is a plain function with no React dependency | `lib/services/` | Grouped by domain in `<domain>.service.ts` (`text`, `date`, `number`, `currency`, `object`, `browser`, `localStorage`, `server`, `auth`) with named exports |
+| is an app-wide setting or constant | `lib/config/` | Exported from `lib/config/index.ts` |
+| is a TypeScript type shared across folders | `lib/types/` | `*.types.ts` |
+| renders something | `components/` | See above |
+
+Services are deliberately framework-free, which makes them straightforward to unit test and reuse. Most of them are pure functions that can be called from client components, server components or route handlers. The exceptions are services that touch browser APIs (`browser`, `localStorage`), which must only run on the client.
+
+### How Storybook fits into the workflow
+
+Storybook is the place where components are built and documented. It isn't a separate project: it reads stories and docs straight from the source tree (see `.storybook/main.ts`):
+
+- component stories from `components/**` and `app/**`
+- hook documentation from `lib/**/*.mdx`
+- project-wide documentation from `stories/`
+
+`.storybook/preview.ts` imports `app/globals.css`, so components render with exactly the same Tailwind styles as in the app.
+
+The sidebar is organised into these sections:
+
+- **Introduction**: an overview of the library and how to navigate it.
+- **Components**: every reusable component, with a story for each meaningful state (for example, the info, success and error variants of an alert).
+- **Developers**: documentation for hooks and services, and guides such as generating the sitemap.
+- **Design System**: the reference for colours, typography, spacing, shadows, shape, breakpoints, animation, icons, accessibility and brand assets, in `stories/design-system/`.
+- **Pages**: full pages from `app/` rendered in Storybook, to check how components work together, in `stories/pages/`.
+
+The intended workflow is component-driven:
+
+1. **Build new UI in Storybook first.** Create the component folder and write stories for its states before wiring it into a route. Edge cases such as empty, loading, error and long content are easy to reach in a story and hard to reach in a running app.
+2. **Check it against the design system** pages, so it uses the agreed colours, spacing and typography.
+3. **Compose it into a route in `app/`.** By this point the component is already tested and documented.
+4. **Add or update a page story** when a page's layout changes, so the full composition can be reviewed in one place.
+
+Run Storybook locally with:
+
+```bash
+yarn storybook
+```
+
+It opens at [http://localhost:6006](http://localhost:6006).
+
 ## Getting Started
 
 First, run the development server:
