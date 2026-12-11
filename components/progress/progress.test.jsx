@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import Progress from './index';
 
-it("Progress renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Progress />);
+// Placeholder component: it only renders its name for now
+it('renders the Progress placeholder', () => {
+    render(<Progress />);
+    expect(screen.getByText('Progress')).toBeInTheDocument();
 });

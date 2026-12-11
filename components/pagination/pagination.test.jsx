@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import Pagination from './index';
 
-it("Pagination renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Pagination />);
+// Placeholder component: it only renders its name for now
+it('renders the Pagination placeholder', () => {
+    render(<Pagination />);
+    expect(screen.getByText('Pagination')).toBeInTheDocument();
 });

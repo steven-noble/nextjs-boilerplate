@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
+import { render, screen } from '@testing-library/react';
+import ErrorComponent from './index';
 
-import { createRoot } from "react-dom/client";
-import Error from './index';
-
-it("Error renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Error />);
+// Placeholder component: it only renders its name for now
+it('renders the Error placeholder', () => {
+    render(<ErrorComponent />);
+    expect(screen.getByText('Error')).toBeInTheDocument();
 });

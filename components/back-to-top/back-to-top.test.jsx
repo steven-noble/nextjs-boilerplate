@@ -1,12 +1,20 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { act, render, screen } from '@testing-library/react';
 import BackToTop from './index';
 
-it("BackToTop renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<BackToTop />);
+const scrollTo = (y) => {
+    Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
+    act(() => window.dispatchEvent(new Event('scroll')));
+};
+
+afterEach(() => scrollTo(0));
+
+it('is hidden until the page is scrolled', () => {
+    render(<BackToTop />);
+    expect(screen.getByLabelText('Back to Top')).not.toBeVisible();
+});
+
+it('appears after scrolling past 300px', () => {
+    render(<BackToTop />);
+    scrollTo(400);
+    expect(screen.getByRole('button', { name: 'Back to Top' })).toBeVisible();
 });

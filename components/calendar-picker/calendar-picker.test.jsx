@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import CalendarPicker from './index';
 
-it("CalendarPicker renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<CalendarPicker />);
+// Placeholder component: it only renders its name for now
+it('renders the CalendarPicker placeholder', () => {
+    render(<CalendarPicker />);
+    expect(screen.getByText('CalendarPicker')).toBeInTheDocument();
 });

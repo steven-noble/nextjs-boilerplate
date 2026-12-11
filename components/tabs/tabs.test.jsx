@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import Tabs from './index';
 
-it("Tabs renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Tabs />);
+// Placeholder component: it only renders its name for now
+it('renders the Tabs placeholder', () => {
+    render(<Tabs />);
+    expect(screen.getByText('Tabs')).toBeInTheDocument();
 });

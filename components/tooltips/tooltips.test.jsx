@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import Tooltips from './index';
 
-it("Tooltips renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Tooltips />);
+// Placeholder component: it only renders its name for now
+it('renders the Tooltips placeholder', () => {
+    render(<Tooltips />);
+    expect(screen.getByText('Tooltips')).toBeInTheDocument();
 });

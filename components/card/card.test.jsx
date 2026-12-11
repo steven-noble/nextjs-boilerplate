@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import Card from './index';
 
-it("Card renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Card />);
+// Placeholder component: it only renders its name for now
+it('renders the Card placeholder', () => {
+    render(<Card />);
+    expect(screen.getByText('Card')).toBeInTheDocument();
 });

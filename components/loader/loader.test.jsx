@@ -1,12 +1,7 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import Loader from './index';
 
-it("Loader renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Loader />);
+it('shows the progress percentage', () => {
+    render(<Loader progress={75} size="small" />);
+    expect(screen.getByText('75%')).toBeInTheDocument();
 });

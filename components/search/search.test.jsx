@@ -1,12 +1,8 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render, screen } from '@testing-library/react';
 import Search from './index';
 
-it("Search renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<Search />);
+// Placeholder component: it only renders its name for now
+it('renders the Search placeholder', () => {
+    render(<Search />);
+    expect(screen.getByText('Search')).toBeInTheDocument();
 });

@@ -1,12 +1,7 @@
-/**
- * @jest-environment jsdom
- */
-
-import { createRoot } from "react-dom/client";
+import { render } from '@testing-library/react';
 import LoadingSkeleton from './index';
 
-it("LoadingSkeleton renders without crashing", () => {
-    const container = document.createElement("div");
-    const root = createRoot(container);
-    root.render(<LoadingSkeleton />);
+it('renders pulsing placeholders', () => {
+    const { container } = render(<LoadingSkeleton />);
+    expect(container.querySelectorAll('.animate-pulse').length).toBeGreaterThan(0);
 });
