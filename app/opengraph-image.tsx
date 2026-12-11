@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
-
-// Route segment config
-export const runtime = 'edge'
+import { join } from 'node:path'
+import { readFile } from 'node:fs/promises'
 
 // Image metadata
 export const alt = 'Image Alt'
@@ -12,13 +11,13 @@ export const size = {
 
 export const contentType = 'image/png'
 
+// Font: read once at module scope (paths are relative to the project root)
+const interSemiBold = await readFile(
+    join(process.cwd(), 'app/fonts/Inter-SemiBold.ttf')
+)
+
 // Image generation
 export default async function Image() {
-    // Font
-    const interSemiBold = fetch(
-        new URL('./fonts/Inter-SemiBold.ttf', import.meta.url)
-    ).then((res) => res.arrayBuffer())
-
     return new ImageResponse(
         (
             <div
@@ -41,7 +40,7 @@ export default async function Image() {
             fonts: [
                 {
                     name: 'Inter',
-                    data: await interSemiBold,
+                    data: interSemiBold,
                     style: 'normal',
                     weight: 400,
                 },
