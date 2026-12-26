@@ -1,6 +1,7 @@
 'use client'
 
 import { useUser } from '@lib/providers/authProvider'
+import { getDisplayName } from '@lib/services/user.service'
 
 interface PageHeadingProps {
     title?: string
@@ -22,9 +23,10 @@ export default function AccountPageHeading({
             <div className="md:flex md:gap-4 justify-between items-center pb-4 border-b border-primary-200 mb-8">
                 <div className="mb-4 md:mb-0">
                     <h1 className="text-2xl/8 font-semibold text-zinc-950 sm:text-xl/8">
-                        {title
-                            ? title
-                            : `Hello ${profile ? profile.first_name + ' ' + profile.last_name : ''}`}
+                        {title ||
+                            (profile
+                                ? `Hello ${getDisplayName(profile)}`
+                                : 'Hello')}
                     </h1>
                     {subtitle && (
                         <p className="text-sm text-gray-600">{subtitle}</p>

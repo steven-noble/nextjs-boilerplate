@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useEffectEvent } from 'react'
 
 interface ToastProps {
     message: string
@@ -13,13 +13,15 @@ const Toast: React.FC<ToastProps> = ({
     duration = 3000,
     onClose,
 }) => {
+    // Always calls the latest onClose, so a new function from the parent
+    // doesn't restart the timer
+    const handleTimeout = useEffectEvent(() => onClose())
+
     useEffect(() => {
-        const timer = setTimeout(() => {
-            onClose()
-        }, duration)
+        const timer = setTimeout(() => handleTimeout(), duration)
 
         return () => clearTimeout(timer) // Clear the timer if the component is unmounted
-    }, [duration, onClose])
+    }, [duration])
 
     const toastClasses = {
         success: 'bg-green-500',

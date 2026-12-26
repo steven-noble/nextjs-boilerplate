@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
+import config from '@lib/config'
 import { useUser } from '@lib/providers/authProvider'
 import { links } from './data'
 import RoleSwitcher from '@components/role-switcher'
@@ -47,7 +48,7 @@ export default function AccountNavigation() {
                 {/* Top menu avatar section */}
                 <div className="flex flex-col border-b border-primary-200 p-4">
                     <Link href="/" className="mb-2">
-                        WP Killswitch
+                        {config.name}
                     </Link>
                 </div>
 

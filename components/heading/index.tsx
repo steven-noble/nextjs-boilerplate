@@ -16,6 +16,52 @@ const sizeClasses: Record<HeadingLevel, string> = {
     h6: 'text-sm',
 }
 
+const escapeRegExp = (value: string) =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+// Wraps whole-word matches in a styled span. Builds React elements rather than
+// an HTML string, so any markup in the text is shown as plain text.
+const highlightText = (
+    children: React.ReactNode,
+    highlighted: string,
+    highlightAll: boolean
+): React.ReactNode[] => {
+    // "Hello {name}" arrives as separate pieces: join them so a match can span both
+    const nodes: React.ReactNode[] = []
+    React.Children.toArray(children).forEach((child) => {
+        const previous = nodes.at(-1)
+        const isText = typeof child === 'string' || typeof child === 'number'
+        if (isText && typeof previous === 'string') {
+            nodes[nodes.length - 1] = previous + child
+        } else {
+            nodes.push(isText ? String(child) : child)
+        }
+    })
+
+    // \b only works next to letters and digits, so it would miss terms like "C++"
+    const pattern = new RegExp(`(?<!\\w)(${escapeRegExp(highlighted)})(?!\\w)`)
+    let found = false
+
+    return nodes.flatMap<React.ReactNode>((node, nodeIndex) => {
+        if (typeof node !== 'string') return [node]
+
+        // The capture group keeps the matches, which land at the odd positions
+        return node.split(pattern).map((text, index) => {
+            const isMatch = index % 2 === 1 && (highlightAll || !found)
+            if (!isMatch) return text
+            found = true
+            return (
+                <span
+                    key={`${nodeIndex}-${index}`}
+                    className="bg-yellow-200 font-bold"
+                >
+                    {text}
+                </span>
+            )
+        })
+    })
+}
+
 interface Props {
     as: string
     children: React.ReactNode
@@ -59,18 +105,13 @@ export default function Heading({
         ${truncate ? 'truncate' : ''}
     `
 
-    const headingText = highlighted
-        ? String(children ?? '').replace(
-              new RegExp(`\\b${highlighted}\\b`, highlightAll ? 'g' : ''),
-              `<span class='bg-yellow-200 font-bold'>${highlighted}</span>`
-          )
-        : String(children ?? '')
-
     // Title is an intrinsic tag name ('h1'…'p'), not a component, so
     // createElement is used rather than <Title />
-    return React.createElement(Title, {
-        className: headingClass,
-        dangerouslySetInnerHTML: { __html: headingText },
-        ...props,
-    })
+    return React.createElement(
+        Title,
+        { className: headingClass, ...props },
+        highlighted
+            ? highlightText(children, highlighted, highlightAll)
+            : children
+    )
 }
