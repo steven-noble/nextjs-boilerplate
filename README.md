@@ -146,11 +146,15 @@ The CI workflow in `.github/workflows/ci.yml` runs the format check, lint, typec
 
 Copy `.env.example` to `.env.local` and fill in the values for the project.
 
-| Variable   | Description                                                                                             |
-| ---------- | ------------------------------------------------------------------------------------------------------- |
-| `SITE_URL` | The site's public URL, e.g. `https://example.com`. Used for `metadataBase`, the sitemap and robots.txt. |
+| Variable              | Description                                                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`            | The site's public URL, e.g. `https://example.com`. Used for `metadataBase`, the sitemap and robots.txt.                                        |
+| `NEXT_PUBLIC_API_URL` | Base URL of the API that `useQuery` calls, e.g. `https://api.example.com`. Leave it empty to call this site's own routes.                      |
+| `JWT_SECRET`          | Signs the tokens in `lib/services/auth.service.ts`. Only needed if the project uses that service. Generate one with `openssl rand -base64 32`. |
 
 If `SITE_URL` isn't set, the site URL falls back to the Vercel production domain, then `http://localhost:3000`. Set it in the hosting environment for each project so social images, the sitemap and robots.txt use the live domain.
+
+Next.js includes any variable starting with `NEXT_PUBLIC_` in the browser code, so never put a secret in one. It also fixes the value when the site is built, so rebuild after changing it.
 
 ## Security headers
 

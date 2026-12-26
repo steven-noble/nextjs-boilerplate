@@ -8,6 +8,8 @@ const baseURL =
 
 const config = {
     baseURL,
+    // Prefix for useQuery requests. Empty means this site's own routes, e.g. /api/hello
+    apiURL: process.env.NEXT_PUBLIC_API_URL ?? '',
     // Used for the page metadata and the Open Graph image
     name: 'Project name',
     description: 'A short sentence about what this site is for.',
