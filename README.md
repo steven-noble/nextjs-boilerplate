@@ -161,6 +161,18 @@ npx playwright install chromium
 
 They run on port 3100, so the development server can stay open.
 
+### Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens pull requests every Monday, and CI checks each one:
+
+- Next.js and React are updated together, and so is Storybook.
+- All other minor and patch updates share one pull request.
+- Every other major version gets its own.
+
+New releases wait a week before they are proposed, except security updates. Security updates also need to be turned on for each repository, in its settings on GitHub.
+
+Two packages need updating by hand, because Dependabot skips aliased packages: `typescript` and `@typescript/native` in `package.json`. Major versions of ESLint and `@types/node` are held back; the config explains why.
+
 ## Environment Variables
 
 Copy `.env.example` to `.env.local` and fill in the values for the project.
