@@ -1,4 +1,4 @@
-import Toast from './index';
+import Toast from './index'
 
 export default {
     title: 'Components/Toast',
@@ -8,24 +8,24 @@ export default {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <Toast {...args} />;
+const Template = (args) => <Toast {...args} />
 
-export const toastSuccess = Template.bind({});
-toastSuccess.args = {
+export const ToastSuccess = Template.bind({})
+ToastSuccess.args = {
     message: 'Toast Success',
-    type: 'success'
-};
+    type: 'success',
+}
 
-export const toastError = Template.bind({});
-toastError.args = {
+export const ToastError = Template.bind({})
+ToastError.args = {
     message: 'Toast Error',
-    type: 'error'
-};
+    type: 'error',
+}
 
-export const toastInfo = Template.bind({});
-toastInfo.args = {
+export const ToastInfo = Template.bind({})
+ToastInfo.args = {
     message: 'Toast Info',
-    type: 'info'
-};
+    type: 'info',
+}

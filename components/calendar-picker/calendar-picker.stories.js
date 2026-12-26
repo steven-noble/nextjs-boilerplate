@@ -1,16 +1,16 @@
-import CalendarPicker from './index';
+import CalendarPickerComponent from './index'
 
 export default {
     title: 'Components/Calendar Picker',
-    component: CalendarPicker,
+    component: CalendarPickerComponent,
     parameters: {
         status: {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <CalendarPicker {...args} />;
+const Template = (args) => <CalendarPickerComponent {...args} />
 
-export const calendarPicker = Template.bind({});
-calendarPicker.args = {};
+export const CalendarPicker = Template.bind({})
+CalendarPicker.args = {}

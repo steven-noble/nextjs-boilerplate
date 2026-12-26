@@ -1,18 +1,10 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown
 }
 
 const Tooltips = ({ prop }: Props) => {
     console.log(prop)
-    return (
-        <div className="">Tooltips</div>
-    );
-}
-
-Tooltips.propTypes = {
-    prop: propTypes.any,
+    return <div className="">Tooltips</div>
 }
 
 export default Tooltips

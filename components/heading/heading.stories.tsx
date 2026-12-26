@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react'
-import Heading from './index'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import HeadingComponent from './index'
 
-const meta: Meta<typeof Heading> = {
+const meta: Meta<typeof HeadingComponent> = {
     title: 'Components/Heading',
-    component: Heading,
+    component: HeadingComponent,
     parameters: {
         status: {
             type: 'beta',
@@ -18,21 +18,20 @@ const meta: Meta<typeof Heading> = {
 }
 
 export default meta
-type Story = StoryObj<typeof Heading>
+type Story = StoryObj<typeof HeadingComponent>
 
 const props = {
     children: 'Heading title',
     as: 'h1',
     highlighted: 'title',
-    className: 'string',
-    colour: 'string',
-    highlightAll: 'string',
-    marginBottom: 'string',
-    size: 'string',
-    truncate: 'string',
-    underline: 'string',
+    className: '',
+    colour: 'white',
+    highlightAll: false,
+    size: 'h1' as const,
+    truncate: false,
+    underline: false,
 }
 
-export const heading: Story = {
-    render: () => <Heading {...props} />,
+export const Heading: Story = {
+    render: () => <HeadingComponent {...props} />,
 }

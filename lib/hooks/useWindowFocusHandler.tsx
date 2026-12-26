@@ -1,27 +1,27 @@
-import React, { useEffect } from 'react';
+import React, { useEffect } from 'react'
 
 const onFocus = () => {
-    console.log('Tab is in focus');
-};
+    console.log('Tab is in focus')
+}
 
 const onBlur = () => {
-    console.log('Tab is blurred');
-};
+    console.log('Tab is blurred')
+}
 
 const WindowFocusHandler: React.FC = () => {
     useEffect(() => {
-        window.addEventListener('focus', onFocus);
-        window.addEventListener('blur', onBlur);
+        window.addEventListener('focus', onFocus)
+        window.addEventListener('blur', onBlur)
 
-        onFocus();
+        onFocus()
 
         return () => {
-            window.removeEventListener('focus', onFocus);
-            window.removeEventListener('blur', onBlur);
-        };
-    }, []);
+            window.removeEventListener('focus', onFocus)
+            window.removeEventListener('blur', onBlur)
+        }
+    }, [])
 
-    return null;
-};
+    return null
+}
 
-export default WindowFocusHandler;
+export default WindowFocusHandler

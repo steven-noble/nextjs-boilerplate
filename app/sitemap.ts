@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next'
+import config from '@lib/config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
-            url: 'https://example.com',
+            url: config.baseURL,
             lastModified: new Date(),
             changeFrequency: 'weekly',
             priority: 1,

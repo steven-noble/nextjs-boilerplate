@@ -1,28 +1,29 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'
 
 export function useUserMedia(requestedMedia: MediaStreamConstraints) {
-    const [mediaStream, setMediaStream] = useState<MediaStream | null>(null);
+    const [mediaStream, setMediaStream] = useState<MediaStream | null>(null)
 
     useEffect(() => {
         async function enableStream() {
             try {
-                const stream = await navigator.mediaDevices.getUserMedia(requestedMedia);
-                setMediaStream(stream);
+                const stream =
+                    await navigator.mediaDevices.getUserMedia(requestedMedia)
+                setMediaStream(stream)
             } catch (err) {
-                console.error('Error accessing media devices.', err);
+                console.error('Error accessing media devices.', err)
             }
         }
 
         if (!mediaStream) {
-            enableStream();
+            enableStream()
         } else {
             return function cleanup() {
                 mediaStream.getTracks().forEach((track) => {
-                    track.stop();
-                });
-            };
+                    track.stop()
+                })
+            }
         }
-    }, [mediaStream, requestedMedia]);
+    }, [mediaStream, requestedMedia])
 
-    return mediaStream;
+    return mediaStream
 }

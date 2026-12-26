@@ -1,11 +1,11 @@
-import FadeIntoView from './index';
+import FadeIntoViewComponent from './index'
 
 export default {
     title: 'Components/Layout/Fade Into View',
-    component: FadeIntoView
-};
+    component: FadeIntoViewComponent,
+}
 
-const Template = (args) => <FadeIntoView {...args} />;
+const Template = (args) => <FadeIntoViewComponent {...args} />
 
-export const fadeIntoView = Template.bind();
-fadeIntoView.args = {};
+export const FadeIntoView = Template.bind()
+FadeIntoView.args = {}

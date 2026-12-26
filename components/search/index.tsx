@@ -1,18 +1,10 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown
 }
 
 const Search = ({ prop }: Props) => {
     console.log(prop)
-    return (
-        <div className="">Search</div>
-    );
-}
-
-Search.propTypes = {
-    prop: propTypes.any,
+    return <div className="">Search</div>
 }
 
 export default Search

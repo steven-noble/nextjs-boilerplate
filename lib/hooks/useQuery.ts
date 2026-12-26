@@ -1,49 +1,78 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react'
+import config from '@lib/config'
 
-type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH'
 
 interface UseQueryResponse<T> {
-  loading: boolean;
-  data: T | null;
-  error: string | null;
+    loading: boolean
+    data: T | null
+    error: string | null
+}
+
+interface Result<T> {
+    request: string
+    data: T | null
+    error: string | null
 }
 
 export const useQuery = <T, B = undefined>(
-  api: string,
-  method: HttpMethod = 'POST',
-  body?: B
+    api: string,
+    method: HttpMethod = 'GET',
+    body?: B
 ): UseQueryResponse<T> => {
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<T | null>(null);
+    const url = `${config.apiURL}${api}`
+    // Compared as text, so an inline object doesn't count as a new body on every render
+    const jsonBody = body === undefined ? undefined : JSON.stringify(body)
+    const request = JSON.stringify([method, url, jsonBody])
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch(`${process.env.API_URL}${api}`, {
-          method,
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-          },
-          ...(body && { body: JSON.stringify(body) }), // Ensures body is stringified if it's provided
-        });
+    // Stored with the request it belongs to, so an old result is never shown for a new one
+    const [result, setResult] = useState<Result<T> | null>(null)
 
-        if (!response.ok) {
-          throw new Error(`Error: ${response.status} ${response.statusText}`);
+    useEffect(() => {
+        const controller = new AbortController()
+
+        const fetchData = async () => {
+            try {
+                const response = await fetch(url, {
+                    method,
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                    },
+                    body: jsonBody,
+                    signal: controller.signal,
+                })
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Error: ${response.status} ${response.statusText}`
+                    )
+                }
+
+                const data: T = await response.json()
+                if (controller.signal.aborted) return
+                setResult({ request, data, error: null })
+            } catch (err) {
+                if (controller.signal.aborted) return
+                setResult({
+                    request,
+                    data: null,
+                    error:
+                        err instanceof Error
+                            ? err.message
+                            : 'An unknown error occurred',
+                })
+            }
         }
 
-        const json = await response.json();
-        setData(json);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An unknown error occurred');
-      } finally {
-        setLoading(false);
-      }
-    };
+        fetchData()
 
-    fetchData();
-  }, [api, method, body]);
+        // Cancel when the request changes or the component unmounts
+        return () => controller.abort()
+    }, [url, method, jsonBody, request])
 
-  return { loading, data, error };
-};
+    if (result?.request !== request) {
+        return { loading: true, data: null, error: null }
+    }
+    return { loading: false, data: result.data, error: result.error }
+}

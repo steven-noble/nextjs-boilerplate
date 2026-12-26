@@ -1,0 +1,61 @@
+version: 2
+
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: '07:00'
+          timezone: Europe/London
+      # Wait a week after a release, in case it is broken or malicious.
+      # Security updates don't wait.
+      cooldown:
+          default-days: 7
+      groups:
+          # These need matching versions, so they always move together
+          next-and-react:
+              patterns:
+                  - next
+                  - eslint-config-next
+                  - react
+                  - react-dom
+                  - '@types/react'
+                  - '@types/react-dom'
+          storybook:
+              patterns:
+                  - storybook
+                  - '@storybook/*'
+                  - '@chromatic-com/storybook'
+                  - eslint-plugin-storybook
+          # Everything else that shouldn't break anything, in one pull request.
+          # Major versions get one each, so they can be reviewed separately.
+          minor-and-patch:
+              update-types:
+                  - minor
+                  - patch
+          security:
+              applies-to: security-updates
+              patterns:
+                  - '*'
+      ignore:
+          # ESLint 10 isn't supported by the plugins in eslint-config-next yet
+          - dependency-name: eslint
+            update-types: ['version-update:semver-major']
+          # Keep in step with the Node version in .nvmrc
+          - dependency-name: '@types/node'
+            update-types: ['version-update:semver-major']
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: '07:00'
+          timezone: Europe/London
+      cooldown:
+          default-days: 7
+      groups:
+          github-actions:
+              patterns:
+                  - '*'

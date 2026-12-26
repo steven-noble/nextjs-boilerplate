@@ -8,10 +8,16 @@ import { Meta } from '@storybook/addon-docs/blocks'
 useQuery(api, method, body)
 ```
 
+- `api`: the path to request. It is added to `NEXT_PUBLIC_API_URL`, or requested from this site if that isn't set.
+- `method`: defaults to `GET`.
+- `body`: sent as JSON. It can be written inline; a new request is only made when its contents change.
+
+The request runs as soon as the component renders, and is cancelled if the component unmounts or the arguments change. Use it for loading data. To save something when a form is submitted or a button is clicked, call `fetch` in the event handler instead.
+
 ## Example usage
 
 ```
-import useQuery from '@hooks/useQuery'
+import { useQuery } from '@lib/hooks/useQuery'
 
 interface User {
   id: number;
@@ -19,7 +25,7 @@ interface User {
 }
 
 const MyComponent = () => {
-  const { loading, data, error } = useQuery<User[]>('/users', 'GET');
+  const { loading, data, error } = useQuery<User[]>('/users');
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
@@ -42,25 +48,17 @@ interface User {
   name: string;
 }
 
-const { loading, data, error } = useQuery<User[]>('/users', 'GET');
+const { loading, data, error } = useQuery<User[]>('/users');
 ```
 
 ### With a body (POST request)
 
 ```
-interface CreateUserRequest {
-  name: string;
-  email: string;
+interface SearchRequest {
+  term: string;
 }
 
-interface CreateUserResponse {
-  id: number;
-  name: string;
-  email: string;
-}
-
-const { loading, data, error } = useQuery<CreateUserResponse, CreateUserRequest>('/users', 'POST', {
-  name: 'John Doe',
-  email: 'john@example.com'
+const { loading, data, error } = useQuery<User[], SearchRequest>('/users/search', 'POST', {
+  term: 'Jane'
 });
 ```

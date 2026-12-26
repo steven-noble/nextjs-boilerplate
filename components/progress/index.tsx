@@ -1,18 +1,10 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown
 }
 
 const Progress = ({ prop }: Props) => {
     console.log(prop)
-    return (
-        <div className="">Progress</div>
-    );
-}
-
-Progress.propTypes = {
-    prop: propTypes.any,
+    return <div className="">Progress</div>
 }
 
 export default Progress

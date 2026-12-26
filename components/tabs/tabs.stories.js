@@ -1,16 +1,16 @@
-import Tabs from './index';
+import TabsComponent from './index'
 
 export default {
     title: 'Components/Tabs',
-    component: Tabs,
+    component: TabsComponent,
     parameters: {
         status: {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <Tabs {...args} />;
+const Template = (args) => <TabsComponent {...args} />
 
-export const tabs = Template.bind({});
-tabs.args = {};
+export const Tabs = Template.bind({})
+Tabs.args = {}

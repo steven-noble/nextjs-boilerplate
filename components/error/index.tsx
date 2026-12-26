@@ -1,18 +1,10 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown
 }
 
 const Error = ({ prop }: Props) => {
     console.log(prop)
-    return (
-        <div className="">Error</div>
-    );
-}
-
-Error.propTypes = {
-    prop: propTypes.any,
+    return <div className="">Error</div>
 }
 
 export default Error

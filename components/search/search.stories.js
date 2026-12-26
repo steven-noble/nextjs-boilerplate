@@ -1,16 +1,16 @@
-import Search from './index';
+import SearchComponent from './index'
 
 export default {
     title: 'Components/Search',
-    component: Search,
+    component: SearchComponent,
     parameters: {
         status: {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <Search {...args} />;
+const Template = (args) => <SearchComponent {...args} />
 
-export const search = Template.bind({});
-search.args = {};
+export const Search = Template.bind({})
+Search.args = {}

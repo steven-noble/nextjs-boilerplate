@@ -1,8 +1,11 @@
-import { useEffect } from 'react'
+import { RefObject, useEffect } from 'react'
 
-export const useClickOutside = (ref:any, callback:any) => {
-    const handleClick = (e:any) => {
-        if (ref.current && !ref.current.contains(e.target)) {
+export const useClickOutside = (
+    ref: RefObject<HTMLElement | null>,
+    callback: () => void
+) => {
+    const handleClick = (e: MouseEvent) => {
+        if (ref.current && !ref.current.contains(e.target as Node)) {
             callback()
         }
     }

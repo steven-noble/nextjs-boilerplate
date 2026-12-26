@@ -1,18 +1,10 @@
-import propTypes from "prop-types";
-
 interface Props {
-    prop: any;
+    prop?: unknown
 }
 
 const Card = ({ prop }: Props) => {
     console.log(prop)
-    return (
-        <div className="">Card</div>
-    );
-}
-
-Card.propTypes = {
-    prop: propTypes.any,
+    return <div className="">Card</div>
 }
 
 export default Card

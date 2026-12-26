@@ -1,22 +1,22 @@
-import Breadcrumbs from './index';
+import BreadcrumbsComponent from './index'
 
 export default {
     title: 'Components/Breadcrumbs',
-    component: Breadcrumbs,
+    component: BreadcrumbsComponent,
     parameters: {
         status: {
             type: 'beta',
         },
     },
-};
+}
 
-const Template = (args) => <Breadcrumbs {...args} />;
+const Template = (args) => <BreadcrumbsComponent {...args} />
 
-export const breadcrumbs = Template.bind({});
-breadcrumbs.args = {
+export const Breadcrumbs = Template.bind({})
+Breadcrumbs.args = {
     items: [
         { label: 'Home', href: '/' },
         { label: 'Products', href: '/products' },
         { label: 'Electronics', href: '/products/electronics' },
-    ]
-};
+    ],
+}
