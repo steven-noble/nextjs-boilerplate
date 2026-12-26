@@ -129,18 +129,37 @@ Replace these placeholders for each client:
 
 ### Scripts
 
-| Script                 | What it does                             |
-| ---------------------- | ---------------------------------------- |
-| `npm run dev`          | Starts the development server            |
-| `npm run build`        | Builds the site for production           |
-| `npm run lint`         | Lints with ESLint                        |
-| `npm run typecheck`    | Type-checks with TypeScript              |
-| `npm run format`       | Formats every file with Prettier         |
-| `npm run format:check` | Checks formatting without changing files |
-| `npm test`             | Runs the tests with Vitest in watch mode |
-| `npm run storybook`    | Starts Storybook                         |
+| Script                 | What it does                                             |
+| ---------------------- | -------------------------------------------------------- |
+| `npm run dev`          | Starts the development server                            |
+| `npm run build`        | Builds the site for production                           |
+| `npm run lint`         | Lints with ESLint                                        |
+| `npm run typecheck`    | Type-checks with TypeScript                              |
+| `npm run format`       | Formats every file with Prettier                         |
+| `npm run format:check` | Checks formatting without changing files                 |
+| `npm test`             | Runs the tests with Vitest in watch mode                 |
+| `npm run test:e2e`     | Builds the site and runs the Playwright tests against it |
+| `npm run test:e2e:ui`  | The same, in Playwright's interactive window             |
+| `npm run storybook`    | Starts Storybook                                         |
 
-The CI workflow in `.github/workflows/ci.yml` runs the format check, lint, typecheck, tests and build on every pull request and every push to `master`.
+The CI workflow in `.github/workflows/ci.yml` runs the format check, lint, typecheck, tests, build and end-to-end tests on every pull request and every push to `master`.
+
+### Testing
+
+| Tests                             | Location                          | Use them for                                                                                                     |
+| --------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Unit and component tests (Vitest) | Next to the code, as `*.test.tsx` | How a component, hook or function behaves. They're fast, so most tests belong here                               |
+| End-to-end tests (Playwright)     | `e2e/`, as `*.spec.ts`            | What only a real browser and production build can show: page loads, status codes, headers and full user journeys |
+
+The end-to-end tests that come with the boilerplate are deliberately general, so they keep working once the placeholder homepage is replaced. For each project, add its main pages to `e2e/accessibility.spec.ts` and a spec for each important journey, such as a contact form or checkout.
+
+Before running them for the first time, download the browser:
+
+```bash
+npx playwright install chromium
+```
+
+They run on port 3100, so the development server can stay open.
 
 ## Environment Variables
 

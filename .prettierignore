@@ -2,6 +2,8 @@
 .next
 build
 coverage
+playwright-report
+test-results
 storybook-static
 next-env.d.ts
 package-lock.json
